@@ -7,7 +7,9 @@ Gebruik:
 """
 import datetime as dt
 import html as H
+import difflib
 import json
+import os
 import re
 import statistics
 import sys
@@ -19,6 +21,9 @@ from bs4 import BeautifulSoup
 ROOT = Path(__file__).parent
 DATA = ROOT / "data.json"
 OUT = ROOT / "docs" / "index.html"
+# Eigen domein? Zet hier je link, bijvoorbeeld "https://dashboard.voorbeeld.nl/". Leeg laten = automatisch
+# afleiden uit je GitHub-repo (https://GEBRUIKER.github.io/REPO/). Nodig voor het plaatje bij het delen van de link.
+SITE_URL = ""
 HANDMATIG = ROOT / "handmatig.json"  # wedstrijden die je zelf invult als de bron ze mist
 TEMPLATE = ROOT / "template.html"
 DEBUG = "--debug" in sys.argv
@@ -43,6 +48,8 @@ SECTIONS = {
     },
     "td": {
         "stand_url": "https://www.vi.nl/competities/tweede-divisie/2026-2027/stand",
+        "programma": "jong.json",  # programma van de Jong-teams (zie jong.json); de club-URL's hieronder worden dan niet meer gebruikt
+        "teletekst": "https://nos.nl/teletekst/833",  # uitslagen van het weekend; vult lege scores in jong.json automatisch aan
         "focus": {
             "Jong Sparta": [
                 "https://www.vi.nl/clubs/jong-sparta/wedstrijden",
@@ -85,6 +92,117 @@ def fetch(url):
         name = re.sub(r"[^a-z0-9]+", "_", url.lower())[-80:] + ".html"
         (d / name).write_text(r.text, encoding="utf-8")
     return BeautifulSoup(r.text, "html.parser")
+
+
+# ---------------------------------------------------------------- teletekst (uitslagen Tweede Divisie)
+# NOS Teletekst pagina 833 toont de uitslagen van het weekend in vaste kolommen, met afgekorte clubnamen.
+TT_NAMEN = {
+    "gvvv": "GVVV", "bvv barendrecht": "Barendrecht", "ijsselm'vogels": "IJsselmeervogels", "jong sparta": "Jong Sparta",
+    "quick boys": "Quick Boys", "de treffers": "De Treffers", "rohda raalte": "Rohda Raalte", "hsv hoek": "Hoek",
+    "kloetinge": "Kloetinge", "jong almere c.": "Jong Almere City", "kozakken boys": "Kozakken Boys", "afc": "AFC",
+    "rijnsburgse b.": "Rijnsburgse Boys", "spakenburg": "Spakenburg", "koninklijke hfc": "HFC",
+    "rkav volendam": "Volendam (amateurs)", "hhc hardenberg": "HHC", "katwijk": "Katwijk",
+}
+TT_DAGEN = {"maandag": 0, "dinsdag": 1, "woensdag": 2, "donderdag": 3, "vrijdag": 4, "zaterdag": 5, "zondag": 6}
+RE_TT_DAG = re.compile(r"^\s*(maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)\s*:?\s*$", re.I)
+RE_TT_RIJ = re.compile(r"^\s*(\S.*?)\s+(\d{1,2}|afg)\s+(\S.*?)\s+(\d{1,2}|afg)\s*$")
+
+
+def tt_club(naam, namen):
+    """Clubnaam uit de teletekst omzetten naar de naam in de stand; None als de club onbekend is."""
+    sleutel = re.sub(r"\s+", " ", naam.strip().lower())
+    if sleutel in TT_NAMEN:
+        return TT_NAMEN[sleutel]
+    dichtbij = difflib.get_close_matches(naam.strip(), namen, n=1, cutoff=0.75)
+    return dichtbij[0] if dichtbij else None
+
+
+def laatste_dag(dagnaam, vandaag):
+    """Datum van de meest recente dag met die naam (vandaag meegeteld)."""
+    doel = TT_DAGEN[dagnaam.lower()]
+    return vandaag - dt.timedelta(days=(vandaag.weekday() - doel) % 7)
+
+
+def parse_teletekst(tekst, namen, today):
+    """Leest teletekst-tekst en geeft [{"date","home","away","score"}] voor gespeelde wedstrijden (score "2-1").
+
+    Afgelaste wedstrijden (afg) worden overgeslagen. Rijen met onbekende clubs (bijv. een andere competitie op een
+    vervolgpagina) worden genegeerd."""
+    vandaag = dt.date.fromisoformat(today)
+    dag, out = None, []
+    for regel in tekst.splitlines():
+        m = RE_TT_DAG.match(regel)
+        if m:
+            dag = m.group(1)
+            continue
+        m = RE_TT_RIJ.match(regel)
+        if not (m and dag):
+            continue
+        h, a = tt_club(m.group(1), namen), tt_club(m.group(3), namen)
+        if not (h and a):
+            continue
+        if m.group(2) == "afg" or m.group(4) == "afg":
+            if {h, a} & set(SECTIONS["td"]["highlight"]):  # alleen melden als het een Jong-team is
+                print(f"::warning::teletekst: {h} - {a} is afgelast ({dag}); pas de datum aan in jong.json als het is verplaatst")
+            continue
+        out.append({"date": laatste_dag(dag, vandaag).isoformat(), "home": h, "away": a,
+                    "score": f"{int(m.group(2))}-{int(m.group(4))}"})
+    return out
+
+
+def teletekst_tekst(soup):
+    pre = soup.find("pre")
+    return pre.get_text("") if pre else soup.get_text("\n")
+
+
+def haal_teletekst(url, namen, today):
+    """Haalt de teletekstpagina (en eventuele vervolgsubpagina's) op en geeft de gespeelde wedstrijden."""
+    tekst = teletekst_tekst(fetch(url))
+    uit = parse_teletekst(tekst, namen, today)
+    m = re.search(r"\b1/(\d)\b", tekst)  # "1/2" = pagina bestaat uit 2 subpagina's
+    for n in range(2, min(int(m.group(1)), 4) + 1 if m else 1):
+        try:
+            uit += parse_teletekst(teletekst_tekst(fetch(f"{url}/{n}")), namen, today)
+        except Exception as e:
+            print(f"WAARSCHUWING teletekst subpagina {n} niet te lezen: {e}")
+    if DEBUG:
+        print("Teletekst gevonden:", uit)
+    return uit
+
+
+def teletekst_toepassen(lijsten, cfg, namen, today):
+    """Vult lege scores in de programma's aan met teletekst-uitslagen en geeft de bewaarde uitslagen terug.
+
+    Gevonden uitslagen worden bewaard in data.json (de teletekstpagina wordt elke week overschreven). Een score die je
+    zelf in het programmabestand invult, wint altijd."""
+    try:
+        bewaard = dict(json.loads(DATA.read_text(encoding="utf-8")).get("td", {}).get("teletekst", {}))
+    except Exception:
+        bewaard = {}
+    try:
+        gevonden = haal_teletekst(cfg["teletekst"], namen, today)
+    except Exception as e:
+        print(f"WAARSCHUWING teletekst niet beschikbaar ({e}); alleen eerder bewaarde uitslagen en {cfg['programma']} tellen")
+        gevonden = []
+    fixtures = {(m["date"], m["home"], m["away"]) for l in lijsten.values() for m in l}
+    for g in gevonden:
+        sleutel = (g["date"], g["home"], g["away"])
+        if sleutel in fixtures:
+            bewaard["|".join(sleutel)] = g["score"]
+        elif set(cfg["focus"]) & {g["home"], g["away"]}:
+            print(f"::warning::teletekst: {g['home']} - {g['away']} ({g['date']}) staat niet in {cfg['programma']} "
+                  f"(andere datum of verplaatst?)")
+    for focus, lijst in lijsten.items():
+        for m in lijst:
+            tt = bewaard.get("|".join((m["date"], m["home"], m["away"])))
+            if not tt:
+                continue
+            if m["score"] is None:
+                m["score"] = tt
+            elif m["score"] != tt:
+                print(f"::warning::{cfg['programma']} zegt {m['score']}, teletekst {tt} voor {m['date']} {m['home']} - {m['away']}; "
+                      f"jouw invoer wordt gebruikt")
+    return bewaard
 
 
 # ---------------------------------------------------------------- stand
@@ -663,6 +781,19 @@ def promotie_html(data):
             "geen beslissingswedstrijd te spelen.</p></div>")
 
 
+def site_url():
+    """Absolute basis-URL van de site, met slash aan het eind. WhatsApp e.d. willen een volledige link voor het
+    deelplaatje. Lokaal draaien zonder SITE_URL geeft een lege tekst (dan is de link relatief)."""
+    if SITE_URL:
+        return SITE_URL.rstrip("/") + "/"
+    repo = os.environ.get("GITHUB_REPOSITORY", "")  # "gebruiker/repo", wordt door GitHub Actions gezet
+    if "/" in repo:
+        gebruiker, naam = repo.split("/", 1)
+        pagina = f"{gebruiker.lower()}.github.io"
+        return f"https://{pagina}/" + ("" if naam.lower() == pagina else f"{naam}/")
+    return ""
+
+
 def build_html(data, warnings):
     t = TEMPLATE.read_text(encoding="utf-8")
     o, d = data["o21"], data["td"]
@@ -671,7 +802,8 @@ def build_html(data, warnings):
         for f in SECTIONS["td"]["focus"])
     warn = "".join(f'<div class="warn">{esc(w)}</div>' for w in warnings)
     now = dt.datetime.now(dt.timezone.utc).astimezone().strftime("%d-%m-%Y %H:%M")
-    return (t.replace("{{UPDATED}}", esc(now))
+    return (t.replace("{{SITE}}", esc(site_url()))
+            .replace("{{UPDATED}}", esc(now))
             .replace("{{WARNINGS}}", warn)
             .replace("{{FEEST}}", feest_html(data))
             .replace("{{OVERZICHT}}", overzicht_html(data))
@@ -706,13 +838,23 @@ def handmatige_wedstrijden(focus):
 RE_SCORE_HANDMATIG = re.compile(r"^\s*(\d{1,2})\s*[-:]\s*(\d{1,2})")
 
 
-def programma_wedstrijden(pad, focus, namen, today):
+def waarschuw_ontbrekend(wedstrijden, focus, bestand, today):
+    """Gele waarschuwing (GitHub Actions) voor wedstrijden van de laatste 2 weken zonder score."""
+    for m in wedstrijden:
+        if (m["score"] is None and m["date"] < today
+                and (dt.date.fromisoformat(today) - dt.date.fromisoformat(m["date"])).days <= 14):
+            print(f"::warning::{bestand}: uitslag ontbreekt voor {m['date']} {m['home']} - {m['away']}")
+
+
+def programma_wedstrijden(pad, focus, namen, today, waarschuw=True):
     """Leest het handmatige programma (bijv. o21.json) en geeft de wedstrijden in dezelfde vorm als parse_matches.
 
     Per wedstrijd: datum, tijd (mag leeg), thuis, uit en score (thuis-uit, null = nog niet gespeeld).
     Een fout in het bestand geeft een ValueError: scrape.py laat dan de oude gegevens staan en toont een waarschuwing."""
     try:
         rijen = json.loads(pad.read_text(encoding="utf-8"))["wedstrijden"]
+        if isinstance(rijen, dict):  # één bestand voor meerdere teams: {"Team": [wedstrijden], ...}
+            rijen = rijen.get(focus, [])
     except Exception as e:
         raise ValueError(f"{pad.name} is niet te lezen ({e}). Let op komma's en aanhalingstekens.")
     out = []
@@ -730,14 +872,14 @@ def programma_wedstrijden(pad, focus, namen, today):
         score = r.get("score")
         if score in (None, ""):
             sc = None
-            if datum < today:
-                print(f"::warning::{pad.name}: uitslag ontbreekt voor {datum} {home} - {away}")
         else:
             m = RE_SCORE_HANDMATIG.match(str(score))
             if not m:
                 raise ValueError(f"{pad.name}: score '{score}' bij {datum} {home} - {away} klopt niet (gebruik bijvoorbeeld 3-2).")
             sc = f"{int(m[1])}-{int(m[2])}"
         out.append({"date": datum, "time": r.get("tijd") or "", "home": home, "away": away, "score": sc})
+    if waarschuw:
+        waarschuw_ontbrekend(out, focus, pad.name, today)
     return out
 
 
@@ -747,8 +889,15 @@ def scrape_section(key, today):
     names = [r["team"] for r in table]
     if cfg.get("programma"):  # wedstrijden uit eigen bestand in plaats van van de site
         pad = ROOT / cfg["programma"]
-        return {"table": table, "matches": {focus: pick(programma_wedstrijden(pad, focus, names, today), today)
-                                            for focus in cfg["focus"]}}
+        lijsten = {focus: programma_wedstrijden(pad, focus, names, today, waarschuw=not cfg.get("teletekst"))
+                   for focus in cfg["focus"]}
+        resultaat = {"table": table}
+        if cfg.get("teletekst"):
+            resultaat["teletekst"] = teletekst_toepassen(lijsten, cfg, names, today)
+            for focus, lijst in lijsten.items():
+                waarschuw_ontbrekend(lijst, focus, pad.name, today)
+        resultaat["matches"] = {focus: pick(lijst, today) for focus, lijst in lijsten.items()}
+        return resultaat
     matches = {}
     for focus, urls in cfg["focus"].items():
         found = []
