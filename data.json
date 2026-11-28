@@ -107,14 +107,23 @@
    {
     "pos": 1,
     "team": "Quick Boys",
-    "gs": 14,
-    "dv": 37,
+    "gs": 15,
+    "dv": 39,
     "dt": 10,
-    "ds": 27,
-    "pt": 37
+    "ds": 29,
+    "pt": 40
    },
    {
     "pos": 2,
+    "team": "IJsselmeervogels",
+    "gs": 15,
+    "dv": 24,
+    "dt": 15,
+    "ds": 9,
+    "pt": 31
+   },
+   {
+    "pos": 3,
     "team": "HHC",
     "gs": 14,
     "dv": 25,
@@ -123,7 +132,7 @@
     "pt": 30
    },
    {
-    "pos": 3,
+    "pos": 4,
     "team": "Kozakken Boys",
     "gs": 14,
     "dv": 35,
@@ -132,22 +141,13 @@
     "pt": 28
    },
    {
-    "pos": 4,
-    "team": "IJsselmeervogels",
-    "gs": 14,
-    "dv": 22,
-    "dt": 14,
-    "ds": 8,
-    "pt": 28
-   },
-   {
     "pos": 5,
     "team": "GVVV",
-    "gs": 14,
-    "dv": 31,
-    "dt": 24,
-    "ds": 7,
-    "pt": 25
+    "gs": 15,
+    "dv": 33,
+    "dt": 25,
+    "ds": 8,
+    "pt": 28
    },
    {
     "pos": 6,
@@ -161,10 +161,10 @@
    {
     "pos": 7,
     "team": "De Treffers",
-    "gs": 14,
+    "gs": 15,
     "dv": 33,
-    "dt": 21,
-    "ds": 12,
+    "dt": 23,
+    "ds": 10,
     "pt": 23
    },
    {
@@ -179,29 +179,29 @@
    {
     "pos": 9,
     "team": "Barendrecht",
-    "gs": 14,
-    "dv": 24,
-    "dt": 24,
-    "ds": 0,
+    "gs": 15,
+    "dv": 25,
+    "dt": 26,
+    "ds": -1,
     "pt": 20
    },
    {
     "pos": 10,
+    "team": "Jong Almere City",
+    "gs": 15,
+    "dv": 33,
+    "dt": 31,
+    "ds": 2,
+    "pt": 19
+   },
+   {
+    "pos": 11,
     "team": "AFC",
     "gs": 14,
     "dv": 23,
     "dt": 26,
     "ds": -3,
     "pt": 17
-   },
-   {
-    "pos": 11,
-    "team": "Jong Almere City",
-    "gs": 14,
-    "dv": 27,
-    "dt": 29,
-    "ds": -2,
-    "pt": 16
    },
    {
     "pos": 12,
@@ -232,74 +232,78 @@
    },
    {
     "pos": 15,
-    "team": "Jong Sparta",
-    "gs": 14,
-    "dv": 34,
-    "dt": 33,
-    "ds": 1,
-    "pt": 14
+    "team": "Hoek",
+    "gs": 15,
+    "dv": 18,
+    "dt": 26,
+    "ds": -8,
+    "pt": 15
    },
    {
     "pos": 16,
-    "team": "Hoek",
-    "gs": 14,
-    "dv": 16,
-    "dt": 24,
-    "ds": -8,
+    "team": "Jong Sparta",
+    "gs": 15,
+    "dv": 35,
+    "dt": 35,
+    "ds": 0,
     "pt": 14
    },
    {
     "pos": 17,
     "team": "Kloetinge",
-    "gs": 14,
-    "dv": 22,
-    "dt": 38,
-    "ds": -16,
+    "gs": 15,
+    "dv": 24,
+    "dt": 44,
+    "ds": -20,
     "pt": 10
    },
    {
     "pos": 18,
     "team": "Rohda Raalte",
-    "gs": 14,
-    "dv": 11,
-    "dt": 41,
+    "gs": 15,
+    "dv": 13,
+    "dt": 43,
     "ds": -30,
-    "pt": 2
+    "pt": 3
    }
   ],
+  "teletekst": {
+   "2026-11-28|IJsselmeervogels|Jong Sparta": "2-1",
+   "2026-11-28|Kloetinge|Jong Almere City": "2-6"
+  },
   "matches": {
    "Jong Sparta": {
     "last": {
-     "date": "2026-11-21",
+     "date": "2026-11-28",
      "time": "15:00",
-     "home": "Jong Sparta",
-     "away": "Quick Boys",
-     "score": "0-1"
+     "home": "IJsselmeervogels",
+     "away": "Jong Sparta",
+     "score": "2-1"
     },
     "next": [
-     {
-      "date": "2026-11-28",
-      "time": "",
-      "home": "IJsselmeervogels",
-      "away": "Jong Sparta",
-      "score": null
-     },
      {
       "date": "2026-12-05",
       "time": "15:00",
       "home": "Jong Sparta",
       "away": "Kloetinge",
       "score": null
+     },
+     {
+      "date": "2026-12-12",
+      "time": "",
+      "home": "GVVV",
+      "away": "Jong Sparta",
+      "score": null
      }
     ]
    },
    "Jong Almere City": {
     "last": {
-     "date": "2026-11-21",
-     "time": "",
-     "home": "Jong Almere City",
-     "away": "IJsselmeervogels",
-     "score": "3-1"
+     "date": "2026-11-28",
+     "time": "15:00",
+     "home": "Kloetinge",
+     "away": "Jong Almere City",
+     "score": "2-6"
     },
     "next": [
      {
@@ -311,7 +315,7 @@
      },
      {
       "date": "2026-12-12",
-      "time": "15:00",
+      "time": "",
       "home": "Rohda Raalte",
       "away": "Jong Almere City",
       "score": null
@@ -358,6 +362,29 @@
     },
     "Jong Sparta": {
      "pos": 15,
+     "pt": 14,
+     "gap": 6
+    }
+   }
+  },
+  "15": {
+   "team": "Jong Sparta",
+   "pos": 16,
+   "pt": 14,
+   "gap": 6,
+   "referentie": "Spakenburg",
+   "ref_pos": 8,
+   "ref_pt": 20,
+   "ronde": 15,
+   "datum": "2026-11-28",
+   "teams": {
+    "Jong Almere City": {
+     "pos": 10,
+     "pt": 19,
+     "gap": 1
+    },
+    "Jong Sparta": {
+     "pos": 16,
      "pt": 14,
      "gap": 6
     }
