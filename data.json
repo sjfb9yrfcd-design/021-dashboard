@@ -85,17 +85,17 @@
     },
     "next": [
      {
-      "date": "2026-11-28",
-      "time": "18:00",
-      "home": "SC Cambuur O21",
-      "away": "Feyenoord O21",
-      "score": null
-     },
-     {
       "date": "2026-12-01",
       "time": "",
       "home": "De Graafschap O21",
       "away": "Feyenoord O21",
+      "score": null
+     },
+     {
+      "date": "2026-12-05",
+      "time": "",
+      "home": "Feyenoord O21",
+      "away": "FC Twente / Heracles Academie O21",
       "score": null
      }
     ]
@@ -376,7 +376,7 @@
    "ref_pos": 8,
    "ref_pt": 20,
    "ronde": 15,
-   "datum": "2026-11-28",
+   "datum": "2026-11-29",
    "teams": {
     "Jong Almere City": {
      "pos": 10,
