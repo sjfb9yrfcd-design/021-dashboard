@@ -11,9 +11,9 @@
     {"ronde": 9, "datum": "2026-10-31", "tijd": "", "thuis": "PEC Zwolle O21", "uit": "Feyenoord O21", "score": "1-2"},
     {"ronde": 10, "datum": "2026-11-07", "tijd": "12:15", "thuis": "Feyenoord O21", "uit": "FC Groningen O21", "score": "3-2"},
     {"ronde": 12, "datum": "2026-11-21", "tijd": "12:15", "thuis": "Feyenoord O21", "uit": "Willem II O21", "score": "4-2"},
-    {"ronde": 5, "datum": "2026-11-28", "tijd": "18:00", "thuis": "SC Cambuur O21", "uit": "Feyenoord O21", "score": null},
-    {"ronde": 11, "datum": "2026-12-01", "tijd": "", "thuis": "De Graafschap O21", "uit": "Feyenoord O21", "score": null},
+    {"ronde": 11, "datum": "2026-12-01", "tijd": "14:00", "thuis": "De Graafschap O21", "uit": "Feyenoord O21", "score": "4-0"},
     {"ronde": 13, "datum": "2026-12-05", "tijd": "", "thuis": "Feyenoord O21", "uit": "FC Twente / Heracles Academie O21", "score": null},
     {"ronde": 14, "datum": "2026-12-12", "tijd": "", "thuis": "Go Ahead Eagles O21", "uit": "Feyenoord O21", "score": null}
+    {"ronde": 5, "datum": "2026-12-15", "tijd": "14:00", "thuis": "SC Cambuur O21", "uit": "Feyenoord O21", "score": null},
   ]
 }
