@@ -77,24 +77,24 @@
   "matches": {
    "Feyenoord O21": {
     "last": {
-     "date": "2026-12-01",
-     "time": "14:00",
-     "home": "De Graafschap O21",
-     "away": "Feyenoord O21",
-     "score": "4-0"
+     "date": "2026-12-05",
+     "time": "12:15",
+     "home": "Feyenoord O21",
+     "away": "FC Twente / Heracles Academie O21",
+     "score": "3-0"
     },
     "next": [
-     {
-      "date": "2026-12-05",
-      "time": "12:15",
-      "home": "Feyenoord O21",
-      "away": "FC Twente / Heracles Academie O21",
-      "score": null
-     },
      {
       "date": "2026-12-12",
       "time": "15:15",
       "home": "Go Ahead Eagles O21",
+      "away": "Feyenoord O21",
+      "score": null
+     },
+     {
+      "date": "2026-12-15",
+      "time": "14:00",
+      "home": "SC Cambuur O21",
       "away": "Feyenoord O21",
       "score": null
      }
@@ -376,7 +376,7 @@
    "ref_pos": 8,
    "ref_pt": 20,
    "ronde": 15,
-   "datum": "2026-12-04",
+   "datum": "2026-12-05",
    "teams": {
     "Jong Almere City": {
      "pos": 10,
