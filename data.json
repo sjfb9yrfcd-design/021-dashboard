@@ -125,10 +125,10 @@
    {
     "pos": 3,
     "team": "HHC",
-    "gs": 14,
+    "gs": 15,
     "dv": 25,
-    "dt": 16,
-    "ds": 9,
+    "dt": 18,
+    "ds": 7,
     "pt": 30
    },
    {
@@ -170,11 +170,11 @@
    {
     "pos": 8,
     "team": "Spakenburg",
-    "gs": 14,
-    "dv": 22,
+    "gs": 15,
+    "dv": 24,
     "dt": 21,
-    "ds": 1,
-    "pt": 20
+    "ds": 3,
+    "pt": 23
    },
    {
     "pos": 9,
@@ -196,6 +196,24 @@
    },
    {
     "pos": 11,
+    "team": "HFC",
+    "gs": 15,
+    "dv": 23,
+    "dt": 24,
+    "ds": -1,
+    "pt": 18
+   },
+   {
+    "pos": 12,
+    "team": "Hoek",
+    "gs": 16,
+    "dv": 20,
+    "dt": 27,
+    "ds": -7,
+    "pt": 18
+   },
+   {
+    "pos": 13,
     "team": "AFC",
     "gs": 14,
     "dv": 23,
@@ -204,58 +222,40 @@
     "pt": 17
    },
    {
-    "pos": 12,
+    "pos": 14,
     "team": "Rijnsburgse Boys",
-    "gs": 14,
-    "dv": 20,
-    "dt": 33,
-    "ds": -13,
+    "gs": 15,
+    "dv": 21,
+    "dt": 35,
+    "ds": -14,
     "pt": 16
    },
    {
-    "pos": 13,
-    "team": "HFC",
-    "gs": 14,
-    "dv": 21,
-    "dt": 24,
-    "ds": -3,
-    "pt": 15
-   },
-   {
-    "pos": 14,
-    "team": "Katwijk",
-    "gs": 14,
-    "dv": 17,
-    "dt": 28,
-    "ds": -11,
-    "pt": 15
-   },
-   {
     "pos": 15,
-    "team": "Hoek",
+    "team": "Katwijk",
     "gs": 15,
-    "dv": 18,
-    "dt": 26,
-    "ds": -8,
+    "dv": 17,
+    "dt": 30,
+    "ds": -13,
     "pt": 15
    },
    {
     "pos": 16,
     "team": "Jong Sparta",
-    "gs": 15,
-    "dv": 35,
-    "dt": 35,
+    "gs": 16,
+    "dv": 36,
+    "dt": 36,
     "ds": 0,
-    "pt": 14
+    "pt": 15
    },
    {
     "pos": 17,
     "team": "Kloetinge",
-    "gs": 15,
-    "dv": 24,
-    "dt": 44,
+    "gs": 16,
+    "dv": 25,
+    "dt": 45,
     "ds": -20,
-    "pt": 10
+    "pt": 11
    },
    {
     "pos": 18,
@@ -269,29 +269,31 @@
   ],
   "teletekst": {
    "2026-11-28|IJsselmeervogels|Jong Sparta": "2-1",
-   "2026-11-28|Kloetinge|Jong Almere City": "2-6"
+   "2026-11-28|Kloetinge|Jong Almere City": "2-6",
+   "2026-12-05|Jong Sparta|Kloetinge": "1-1",
+   "2026-12-05|Jong Almere City|GVVV": "3-2"
   },
   "matches": {
    "Jong Sparta": {
     "last": {
-     "date": "2026-11-28",
+     "date": "2026-12-05",
      "time": "15:00",
-     "home": "IJsselmeervogels",
-     "away": "Jong Sparta",
-     "score": "2-1"
+     "home": "Jong Sparta",
+     "away": "Kloetinge",
+     "score": "1-1"
     },
     "next": [
-     {
-      "date": "2026-12-05",
-      "time": "15:00",
-      "home": "Jong Sparta",
-      "away": "Kloetinge",
-      "score": null
-     },
      {
       "date": "2026-12-12",
       "time": "",
       "home": "GVVV",
+      "away": "Jong Sparta",
+      "score": null
+     },
+     {
+      "date": "2027-01-09",
+      "time": "",
+      "home": "Rohda Raalte",
       "away": "Jong Sparta",
       "score": null
      }
@@ -299,24 +301,24 @@
    },
    "Jong Almere City": {
     "last": {
-     "date": "2026-11-28",
+     "date": "2026-12-05",
      "time": "15:00",
-     "home": "Kloetinge",
-     "away": "Jong Almere City",
-     "score": "2-6"
+     "home": "Jong Almere City",
+     "away": "GVVV",
+     "score": "3-2"
     },
     "next": [
-     {
-      "date": "2026-12-05",
-      "time": "15:00",
-      "home": "Jong Almere City",
-      "away": "GVVV",
-      "score": null
-     },
      {
       "date": "2026-12-12",
       "time": "",
       "home": "Rohda Raalte",
+      "away": "Jong Almere City",
+      "score": null
+     },
+     {
+      "date": "2027-01-09",
+      "time": "",
+      "home": "Rijnsburgse Boys",
       "away": "Jong Almere City",
       "score": null
      }
@@ -370,23 +372,23 @@
   "15": {
    "team": "Jong Sparta",
    "pos": 16,
-   "pt": 14,
-   "gap": 6,
+   "pt": 15,
+   "gap": 8,
    "referentie": "Spakenburg",
    "ref_pos": 8,
-   "ref_pt": 20,
+   "ref_pt": 23,
    "ronde": 15,
    "datum": "2026-12-05",
    "teams": {
     "Jong Almere City": {
      "pos": 10,
      "pt": 19,
-     "gap": 1
+     "gap": 4
     },
     "Jong Sparta": {
      "pos": 16,
-     "pt": 14,
-     "gap": 6
+     "pt": 15,
+     "gap": 8
     }
    }
   }
