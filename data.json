@@ -143,10 +143,10 @@
    {
     "pos": 5,
     "team": "GVVV",
-    "gs": 15,
-    "dv": 33,
-    "dt": 25,
-    "ds": 8,
+    "gs": 16,
+    "dv": 35,
+    "dt": 28,
+    "ds": 7,
     "pt": 28
    },
    {
@@ -179,20 +179,20 @@
    {
     "pos": 9,
     "team": "Barendrecht",
-    "gs": 15,
-    "dv": 25,
-    "dt": 26,
-    "ds": -1,
-    "pt": 20
+    "gs": 16,
+    "dv": 28,
+    "dt": 27,
+    "ds": 1,
+    "pt": 23
    },
    {
     "pos": 10,
     "team": "Jong Almere City",
-    "gs": 15,
-    "dv": 33,
-    "dt": 31,
-    "ds": 2,
-    "pt": 19
+    "gs": 16,
+    "dv": 36,
+    "dt": 33,
+    "ds": 3,
+    "pt": 22
    },
    {
     "pos": 11,
@@ -260,10 +260,10 @@
    {
     "pos": 18,
     "team": "Rohda Raalte",
-    "gs": 15,
-    "dv": 13,
-    "dt": 43,
-    "ds": -30,
+    "gs": 16,
+    "dv": 14,
+    "dt": 46,
+    "ds": -32,
     "pt": 3
    }
   ],
@@ -382,8 +382,8 @@
    "teams": {
     "Jong Almere City": {
      "pos": 10,
-     "pt": 19,
-     "gap": 4
+     "pt": 22,
+     "gap": 1
     },
     "Jong Sparta": {
      "pos": 16,
