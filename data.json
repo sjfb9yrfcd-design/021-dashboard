@@ -116,10 +116,10 @@
    {
     "pos": 2,
     "team": "IJsselmeervogels",
-    "gs": 15,
+    "gs": 16,
     "dv": 24,
-    "dt": 15,
-    "ds": 9,
+    "dt": 18,
+    "ds": 6,
     "pt": 31
    },
    {
@@ -151,21 +151,21 @@
    },
    {
     "pos": 6,
+    "team": "De Treffers",
+    "gs": 16,
+    "dv": 36,
+    "dt": 23,
+    "ds": 13,
+    "pt": 26
+   },
+   {
+    "pos": 7,
     "team": "Volendam (amateurs)",
     "gs": 14,
     "dv": 26,
     "dt": 23,
     "ds": 3,
     "pt": 24
-   },
-   {
-    "pos": 7,
-    "team": "De Treffers",
-    "gs": 15,
-    "dv": 33,
-    "dt": 23,
-    "ds": 10,
-    "pt": 23
    },
    {
     "pos": 8,
@@ -378,6 +378,29 @@
    "ref_pos": 8,
    "ref_pt": 23,
    "ronde": 15,
+   "datum": "2026-12-05",
+   "teams": {
+    "Jong Almere City": {
+     "pos": 10,
+     "pt": 22,
+     "gap": 1
+    },
+    "Jong Sparta": {
+     "pos": 16,
+     "pt": 15,
+     "gap": 8
+    }
+   }
+  },
+  "16": {
+   "team": "Jong Sparta",
+   "pos": 16,
+   "pt": 15,
+   "gap": 8,
+   "referentie": "Spakenburg",
+   "ref_pos": 8,
+   "ref_pt": 23,
+   "ronde": 16,
    "datum": "2026-12-05",
    "teams": {
     "Jong Almere City": {
