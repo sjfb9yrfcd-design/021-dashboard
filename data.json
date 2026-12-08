@@ -22,19 +22,19 @@
    {
     "pos": 3,
     "team": "SC Cambuur O21",
-    "gs": 11,
-    "dv": 25,
-    "dt": 14,
-    "ds": 11,
-    "pt": 20
+    "gs": 12,
+    "dv": 31,
+    "dt": 15,
+    "ds": 16,
+    "pt": 23
    },
    {
     "pos": 4,
     "team": "FC Groningen O21",
-    "gs": 12,
-    "dv": 22,
-    "dt": 27,
-    "ds": -5,
+    "gs": 13,
+    "dv": 23,
+    "dt": 33,
+    "ds": -10,
     "pt": 15
    },
    {
@@ -48,6 +48,15 @@
    },
    {
     "pos": 6,
+    "team": "Willem II O21",
+    "gs": 13,
+    "dv": 20,
+    "dt": 26,
+    "ds": -6,
+    "pt": 14
+   },
+   {
+    "pos": 7,
     "team": "FC Twente / Heracles Academie O21",
     "gs": 13,
     "dv": 19,
@@ -56,21 +65,12 @@
     "pt": 14
    },
    {
-    "pos": 7,
-    "team": "Willem II O21",
-    "gs": 12,
-    "dv": 18,
-    "dt": 25,
-    "ds": -7,
-    "pt": 11
-   },
-   {
     "pos": 8,
     "team": "Go Ahead Eagles O21",
-    "gs": 12,
-    "dv": 13,
-    "dt": 30,
-    "ds": -17,
+    "gs": 13,
+    "dv": 14,
+    "dt": 32,
+    "ds": -18,
     "pt": 8
    }
   ],
