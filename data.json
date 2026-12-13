@@ -4,73 +4,73 @@
    {
     "pos": 1,
     "team": "Feyenoord O21",
-    "gs": 12,
-    "dv": 36,
+    "gs": 13,
+    "dv": 39,
     "dt": 13,
-    "ds": 23,
-    "pt": 33
+    "ds": 26,
+    "pt": 36
    },
    {
     "pos": 2,
     "team": "PEC Zwolle O21",
-    "gs": 13,
-    "dv": 21,
-    "dt": 15,
-    "ds": 6,
+    "gs": 14,
+    "dv": 22,
+    "dt": 17,
+    "ds": 5,
     "pt": 25
    },
    {
     "pos": 3,
     "team": "SC Cambuur O21",
-    "gs": 12,
-    "dv": 31,
-    "dt": 15,
-    "ds": 16,
+    "gs": 13,
+    "dv": 33,
+    "dt": 19,
+    "ds": 14,
     "pt": 23
    },
    {
     "pos": 4,
-    "team": "FC Groningen O21",
-    "gs": 13,
-    "dv": 23,
-    "dt": 33,
-    "ds": -10,
-    "pt": 15
+    "team": "Willem II O21",
+    "gs": 14,
+    "dv": 24,
+    "dt": 28,
+    "ds": -4,
+    "pt": 17
    },
    {
     "pos": 5,
     "team": "De Graafschap O21",
-    "gs": 13,
-    "dv": 14,
-    "dt": 19,
-    "ds": -5,
-    "pt": 14
+    "gs": 14,
+    "dv": 16,
+    "dt": 20,
+    "ds": -4,
+    "pt": 17
    },
    {
     "pos": 6,
-    "team": "Willem II O21",
-    "gs": 13,
+    "team": "FC Twente / Heracles Academie O21",
+    "gs": 14,
     "dv": 20,
-    "dt": 26,
-    "ds": -6,
-    "pt": 14
+    "dt": 25,
+    "ds": -5,
+    "pt": 17
    },
    {
     "pos": 7,
-    "team": "FC Twente / Heracles Academie O21",
-    "gs": 13,
-    "dv": 19,
-    "dt": 25,
-    "ds": -6,
-    "pt": 14
+    "team": "FC Groningen O21",
+    "gs": 14,
+    "dv": 23,
+    "dt": 34,
+    "ds": -11,
+    "pt": 15
    },
    {
     "pos": 8,
     "team": "Go Ahead Eagles O21",
-    "gs": 13,
+    "gs": 14,
     "dv": 14,
-    "dt": 32,
-    "ds": -18,
+    "dt": 35,
+    "ds": -21,
     "pt": 8
    }
   ],
@@ -419,7 +419,7 @@
    "ref_pos": 8,
    "ref_pt": 26,
    "ronde": 17,
-   "datum": "2026-12-12",
+   "datum": "2026-12-13",
    "teams": {
     "Jong Almere City": {
      "pos": 10,
