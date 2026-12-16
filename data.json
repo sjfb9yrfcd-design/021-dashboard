@@ -4,11 +4,11 @@
    {
     "pos": 1,
     "team": "Feyenoord O21",
-    "gs": 13,
-    "dv": 39,
-    "dt": 13,
-    "ds": 26,
-    "pt": 36
+    "gs": 14,
+    "dv": 42,
+    "dt": 15,
+    "ds": 27,
+    "pt": 39
    },
    {
     "pos": 2,
@@ -22,10 +22,10 @@
    {
     "pos": 3,
     "team": "SC Cambuur O21",
-    "gs": 13,
-    "dv": 33,
-    "dt": 19,
-    "ds": 14,
+    "gs": 14,
+    "dv": 35,
+    "dt": 22,
+    "ds": 13,
     "pt": 23
    },
    {
@@ -411,7 +411,7 @@
    "ref_pos": 8,
    "ref_pt": 26,
    "ronde": 17,
-   "datum": "2026-12-15",
+   "datum": "2026-12-16",
    "teams": {
     "Jong Almere City": {
      "pos": 10,
