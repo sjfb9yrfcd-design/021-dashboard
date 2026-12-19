@@ -36,6 +36,9 @@ SEASON_START_YEAR = 2026  # seizoen 2026-2027 (voor datums zonder jaartal)
 O21_TOTAL_GAMES = None
 # Zoveel dagen na het behalen van de najaarstitel blijven banner en confetti staan; daarna alleen een subtiele badge.
 FEEST_DAGEN = 14
+# Tweede Divisie: aantal clubs, en hoe oud (in dagen) de teletekst-stand mag zijn voordat we terugvallen op vi.nl.
+TD_TEAMS = 18
+TT_STAND_MAX_DAGEN = 10
 
 SECTIONS = {
     "o21": {
@@ -47,7 +50,9 @@ SECTIONS = {
         "highlight": ["Feyenoord O21"],
     },
     "td": {
-        "stand_url": "https://www.vi.nl/competities/tweede-divisie/2026-2027/stand",
+        "stand_url": "https://www.vi.nl/competities/tweede-divisie/2026-2027/stand",  # terugval als teletekst niet lukt
+        # Eerst de stand van NOS Teletekst (pagina 833-2) proberen; de eerste URL die werkt wordt gebruikt.
+        "stand_teletekst": ["https://nos.nl/teletekst/833/2", "https://nos.nl/teletekst/833-2"],
         "programma": "jong.json",  # programma van de Jong-teams (zie jong.json); de club-URL's hieronder worden dan niet meer gebruikt
         "teletekst": "https://nos.nl/teletekst/833",  # uitslagen van het weekend; vult lege scores in jong.json automatisch aan
         "focus": {
@@ -94,26 +99,36 @@ def fetch(url):
     return BeautifulSoup(r.text, "html.parser")
 
 
-# ---------------------------------------------------------------- teletekst (uitslagen Tweede Divisie)
+# ---------------------------------------------------------------- teletekst (uitslagen en stand Tweede Divisie)
 # NOS Teletekst pagina 833 toont de uitslagen van het weekend in vaste kolommen, met afgekorte clubnamen.
+# Pagina 833-2 toont de stand. Links de naam in teletekst (kleine letters), rechts de naam zoals in de stand.
 TT_NAMEN = {
     "gvvv": "GVVV", "bvv barendrecht": "Barendrecht", "ijsselm'vogels": "IJsselmeervogels", "jong sparta": "Jong Sparta",
     "quick boys": "Quick Boys", "de treffers": "De Treffers", "rohda raalte": "Rohda Raalte", "hsv hoek": "Hoek",
     "kloetinge": "Kloetinge", "jong almere c.": "Jong Almere City", "kozakken boys": "Kozakken Boys", "afc": "AFC",
     "rijnsburgse b.": "Rijnsburgse Boys", "spakenburg": "Spakenburg", "koninklijke hfc": "HFC",
     "rkav volendam": "Volendam (amateurs)", "hhc hardenberg": "HHC", "katwijk": "Katwijk",
+    # afkortingen zoals ze op de standpagina (833-2) staan
+    "barendrecht": "Barendrecht", "ijss'vogels": "IJsselmeervogels", "jong almere": "Jong Almere City",
+    "kon.hfc": "HFC", "kozakken b.": "Kozakken Boys", "rijnsburg.b.": "Rijnsburgse Boys",
+    "rkav v'dam": "Volendam (amateurs)", "hhc har'berg": "HHC",
 }
 TT_DAGEN = {"maandag": 0, "dinsdag": 1, "woensdag": 2, "donderdag": 3, "vrijdag": 4, "zaterdag": 5, "zondag": 6}
 RE_TT_DAG = re.compile(r"^\s*(maandag|dinsdag|woensdag|donderdag|vrijdag|zaterdag|zondag)\s*:?\s*$", re.I)
 RE_TT_RIJ = re.compile(r"^\s*(\S.*?)\s+(\d{1,2}|afg)\s+(\S.*?)\s+(\d{1,2}|afg)\s*$")
+# Standrij: "1. Quick Boys   17 15  1  1  46  41-10" = positie, naam, gespeeld, w, g, v, punten, doelpunten
+RE_TT_STAND = re.compile(
+    r"^\s*(\d{1,2})\.\s+(\S.*?)\s*(\d{1,2})\s+(\d{1,2})\s+(\d{1,2})\s+(\d{1,2})\s+(\d{1,3})\s+(\d{1,3})\s*-\s*(\d{1,3})\s*$")
+RE_TT_STAND_PER = re.compile(r"stand per (\d{1,2})/(\d{1,2})", re.I)
 
 
 def tt_club(naam, namen):
     """Clubnaam uit de teletekst omzetten naar de naam in de stand; None als de club onbekend is."""
-    sleutel = re.sub(r"\s+", " ", naam.strip().lower())
+    schoon = naam.replace("\u2019", "'").replace("\u00b4", "'").replace("`", "'").strip()
+    sleutel = re.sub(r"\s+", " ", schoon.lower())
     if sleutel in TT_NAMEN:
         return TT_NAMEN[sleutel]
-    dichtbij = difflib.get_close_matches(naam.strip(), namen, n=1, cutoff=0.75)
+    dichtbij = difflib.get_close_matches(schoon, list(namen), n=1, cutoff=0.75)
     return dichtbij[0] if dichtbij else None
 
 
@@ -152,7 +167,8 @@ def parse_teletekst(tekst, namen, today):
 
 def teletekst_tekst(soup):
     pre = soup.find("pre")
-    return pre.get_text("") if pre else soup.get_text("\n")
+    tekst = pre.get_text("") if pre else soup.get_text("\n")
+    return tekst.replace("\xa0", " ").replace("\u2019", "'")
 
 
 def haal_teletekst(url, namen, today):
@@ -203,6 +219,65 @@ def teletekst_toepassen(lijsten, cfg, namen, today):
                 print(f"::warning::{cfg['programma']} zegt {m['score']}, teletekst {tt} voor {m['date']} {m['home']} - {m['away']}; "
                       f"jouw invoer wordt gebruikt")
     return bewaard
+
+
+# ---------------------------------------------------------------- teletekst: stand (833-2)
+def parse_teletekst_stand(tekst):
+    """Leest de stand van teletekst (833-2) en geeft de rijen in dezelfde vorm als parse_standings.
+
+    Geeft een ValueError als er iets niet klopt (onbekende club, rekenfout, niet alle clubs gevonden); de aanroeper
+    valt dan terug op de stand van vi.nl."""
+    namen = sorted(set(TT_NAMEN.values()))
+    rows = []
+    for regel in tekst.splitlines():
+        m = RE_TT_STAND.match(regel)
+        if not m:
+            continue
+        naam = m.group(2)
+        team = tt_club(naam, namen)
+        if not team:
+            raise ValueError(f"onbekende club in teletekst-stand: '{naam.strip()}' (voeg toe aan TT_NAMEN)")
+        pos, gs, w, g, v, pt, dv, dtg = (int(x) for x in (m.group(1), *m.groups()[2:]))
+        if w + g + v != gs or 3 * w + g != pt:
+            raise ValueError(f"rij klopt rekenkundig niet: {regel.strip()}")
+        rows.append({"pos": pos, "team": team, "gs": gs, "dv": dv, "dt": dtg, "ds": dv - dtg, "pt": pt})
+    if len(rows) != TD_TEAMS or [r["pos"] for r in rows] != list(range(1, TD_TEAMS + 1)):
+        raise ValueError(f"verwachtte {TD_TEAMS} rijen met posities 1 t/m {TD_TEAMS}, kreeg {len(rows)}")
+    if len({r["team"] for r in rows}) != len(rows):
+        raise ValueError("een club komt dubbel voor in de teletekst-stand")
+    return rows
+
+
+def haal_teletekst_stand(urls, today):
+    """Probeert de teletekst-stand-URL's een voor een. Geeft (rijen, 'per dd/mm'); ValueError/fout als niets lukt."""
+    laatste = None
+    for url in urls:
+        try:
+            tekst = teletekst_tekst(fetch(url))
+            rows = parse_teletekst_stand(tekst)
+        except Exception as e:
+            laatste = e
+            if DEBUG:
+                print(f"   teletekst-stand {url}: {e}")
+            continue
+        per = RE_TT_STAND_PER.search(tekst)
+        if per:
+            vandaag = dt.date.fromisoformat(today)
+            dag, maand = int(per[1]), int(per[2])
+            try:
+                datum = dt.date(vandaag.year, maand, dag)
+                if datum > vandaag:
+                    datum = dt.date(vandaag.year - 1, maand, dag)
+                leeftijd = (vandaag - datum).days
+            except ValueError:
+                leeftijd = 0
+            if leeftijd > TT_STAND_MAX_DAGEN:
+                laatste = ValueError(f"teletekst-stand is {leeftijd} dagen oud ({per[0]})")
+                continue
+        if DEBUG:
+            print(f"Teletekst-stand via {url}: {per[0] if per else 'datum onbekend'} ({len(rows)} teams)")
+        return rows, (f"teletekst {per[0]}" if per else "teletekst")
+    raise ValueError(laatste or "geen teletekst-stand-URL ingesteld")
 
 
 # ---------------------------------------------------------------- stand
@@ -883,15 +958,25 @@ def programma_wedstrijden(pad, focus, namen, today, waarschuw=True):
     return out
 
 
+def haal_stand(cfg, today):
+    """Stand ophalen: eerst teletekst (als ingesteld), anders of bij problemen de stand_url. Geeft (rijen, bron)."""
+    if cfg.get("stand_teletekst"):
+        try:
+            return haal_teletekst_stand(cfg["stand_teletekst"], today)
+        except Exception as e:
+            print(f"WAARSCHUWING teletekst-stand niet bruikbaar ({e}); terugval op {cfg['stand_url']}")
+    return parse_standings(fetch(cfg["stand_url"])), "vi.nl"
+
+
 def scrape_section(key, today):
     cfg = SECTIONS[key]
-    table = parse_standings(fetch(cfg["stand_url"]))
+    table, bron = haal_stand(cfg, today)
     names = [r["team"] for r in table]
     if cfg.get("programma"):  # wedstrijden uit eigen bestand in plaats van van de site
         pad = ROOT / cfg["programma"]
         lijsten = {focus: programma_wedstrijden(pad, focus, names, today, waarschuw=not cfg.get("teletekst"))
                    for focus in cfg["focus"]}
-        resultaat = {"table": table}
+        resultaat = {"table": table, "stand_bron": bron}
         if cfg.get("teletekst"):
             resultaat["teletekst"] = teletekst_toepassen(lijsten, cfg, names, today)
             for focus, lijst in lijsten.items():
@@ -920,7 +1005,7 @@ def scrape_section(key, today):
             print(f"\n{focus}: {len(found)} wedstrijden gevonden")
             for m in sorted(found, key=lambda m: m["date"]):
                 print("  ", m)
-    return {"table": table, "matches": matches}
+    return {"table": table, "stand_bron": bron, "matches": matches}
 
 
 def main():
@@ -931,7 +1016,7 @@ def main():
         try:
             data[key] = scrape_section(key, today)
             fresh.add(key)
-            print(f"{key}: OK ({len(data[key]['table'])} teams)")
+            print(f"{key}: OK ({len(data[key]['table'])} teams, stand via {data[key]['stand_bron']})")
         except Exception as e:
             print(f"FOUT bij {key}: {e}")
             if key in old:
