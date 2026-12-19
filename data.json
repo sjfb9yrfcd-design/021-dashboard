@@ -101,10 +101,10 @@
    {
     "pos": 2,
     "team": "HHC",
-    "gs": 16,
-    "dv": 29,
-    "dt": 18,
-    "ds": 11,
+    "gs": 17,
+    "dv": 31,
+    "dt": 21,
+    "ds": 10,
     "pt": 33
    },
    {
@@ -118,6 +118,15 @@
    },
    {
     "pos": 4,
+    "team": "Volendam (amateurs)",
+    "gs": 16,
+    "dv": 31,
+    "dt": 26,
+    "ds": 5,
+    "pt": 30
+   },
+   {
+    "pos": 5,
     "team": "De Treffers",
     "gs": 17,
     "dv": 40,
@@ -126,16 +135,16 @@
     "pt": 29
    },
    {
-    "pos": 5,
+    "pos": 6,
     "team": "Kozakken Boys",
-    "gs": 15,
-    "dv": 35,
-    "dt": 18,
-    "ds": 17,
+    "gs": 16,
+    "dv": 37,
+    "dt": 21,
+    "ds": 16,
     "pt": 28
    },
    {
-    "pos": 6,
+    "pos": 7,
     "team": "GVVV",
     "gs": 17,
     "dv": 37,
@@ -144,22 +153,13 @@
     "pt": 28
    },
    {
-    "pos": 7,
-    "team": "Volendam (amateurs)",
-    "gs": 15,
-    "dv": 28,
-    "dt": 24,
-    "ds": 4,
-    "pt": 27
-   },
-   {
     "pos": 8,
     "team": "Spakenburg",
-    "gs": 16,
-    "dv": 27,
-    "dt": 22,
+    "gs": 17,
+    "dv": 28,
+    "dt": 23,
     "ds": 5,
-    "pt": 26
+    "pt": 27
    },
    {
     "pos": 9,
@@ -217,21 +217,21 @@
    },
    {
     "pos": 15,
-    "team": "Rijnsburgse Boys",
-    "gs": 16,
-    "dv": 23,
-    "dt": 38,
-    "ds": -15,
-    "pt": 16
+    "team": "Katwijk",
+    "gs": 17,
+    "dv": 21,
+    "dt": 34,
+    "ds": -13,
+    "pt": 18
    },
    {
     "pos": 16,
-    "team": "Katwijk",
-    "gs": 16,
-    "dv": 18,
-    "dt": 32,
-    "ds": -14,
-    "pt": 15
+    "team": "Rijnsburgse Boys",
+    "gs": 17,
+    "dv": 24,
+    "dt": 39,
+    "ds": -15,
+    "pt": 17
    },
    {
     "pos": 17,
@@ -406,22 +406,22 @@
    "team": "Jong Sparta",
    "pos": 13,
    "pt": 18,
-   "gap": 8,
+   "gap": 9,
    "referentie": "Spakenburg",
    "ref_pos": 8,
-   "ref_pt": 26,
+   "ref_pt": 27,
    "ronde": 17,
    "datum": "2026-12-19",
    "teams": {
     "Jong Almere City": {
      "pos": 10,
      "pt": 22,
-     "gap": 4
+     "gap": 5
     },
     "Jong Sparta": {
      "pos": 13,
      "pt": 18,
-     "gap": 8
+     "gap": 9
     }
    }
   }
