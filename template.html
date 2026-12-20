@@ -2,6 +2,9 @@
 <html lang="nl">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Feyenoord O21 en Jong-teams Tweede Divisie</title>
 <style>
@@ -11,11 +14,12 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:980px;margin:0 auto;padding:8px 16px 40px}
-.top{background:var(--red);color:#fff;padding:22px 16px 18px;border-bottom:5px solid var(--redd)}
-.top .in{max-width:980px;margin:0 auto}
-.top .in{position:relative;padding-right:96px}
-.logo{position:absolute;top:50%;right:0;transform:translateY(-50%);height:84px;width:auto;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
-@media(max-width:480px){.top .in{padding-right:72px}.logo{height:62px}}
+.top{padding:10px 0 0;color:var(--mute)}
+.top .in{max-width:980px;margin:0 auto;position:relative;min-height:60px;padding:0 80px 0 16px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.top .badge{margin-top:6px;background:#fff3c4;color:#6b4e00;border-color:#f5c518}
+.logo{position:absolute;top:50%;right:16px;transform:translateY(-50%);height:56px;width:auto}
+.vh{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:480px){.top .in{padding:0 66px 0 10px;min-height:50px}.logo{height:48px;right:10px}}
 h1{font-size:28px;margin:0 0 4px;letter-spacing:-.01em}
 .sub{margin:0;opacity:.92}
 h2{font-size:19px;margin:28px 0 12px;padding:8px 12px;background:var(--red);color:#fff;border-radius:8px}
@@ -98,28 +102,7 @@ footer{margin-top:28px;color:var(--mute);font-size:13px}
     color-scheme:dark;
   }
 
-  /* Header als de iconische rode kraag met witte bies & 90's schouderstrepen */
-  .top{
-    background:
-      repeating-linear-gradient(
-        -55deg,
-        transparent 0px,
-        transparent 22px,
-        rgba(255,255,255,.045) 22px,
-        rgba(255,255,255,.045) 36px,
-        rgba(206,17,38,.18) 36px,
-        rgba(206,17,38,.18) 40px
-      ),
-      linear-gradient(135deg,#ce1126 0%,#8f0b1a 48%,#111216 100%);
-    color:#ffffff;
-    border-bottom:3px solid #ffffff;
-    box-shadow:0 3px 0 #ce1126, 0 10px 28px rgba(0,0,0,.6);
-  }
-  .top h1{
-    text-transform:uppercase;
-    letter-spacing:.01em;
-    font-weight:900;
-  }
+  .top .badge{background:rgba(245,197,24,.14);color:#f5c518;border-color:rgba(245,197,24,.6)}
 
   /* Sectiekoppen: strak koolstof-antraciet met rode & witte retro-bies links */
   h2{
@@ -214,7 +197,7 @@ footer{margin-top:28px;color:var(--mute);font-size:13px}
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
-<header class="top"><div class="in"><img class="logo" src="logo.png" alt="Missie Tweede Divisie.nl"><h1>Feyenoord O21 en de Jong-teams</h1>
+<header class="top"><div class="in"><img class="logo" src="logo.png" alt="Missie Tweede Divisie.nl"><h1 class="vh">Feyenoord O21 en de Jong-teams</h1>
 <p class="sub">Laatst bijgewerkt: {{UPDATED}}</p>{{FEEST}}</div></header>
 <main>
 <nav class="tabs" aria-label="Onderdelen van het dashboard">
