@@ -13,6 +13,9 @@ body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Barlow",syst
 main{max-width:980px;margin:0 auto;padding:8px 16px 40px}
 .top{background:var(--red);color:#fff;padding:22px 16px 18px;border-bottom:5px solid var(--redd)}
 .top .in{max-width:980px;margin:0 auto}
+.top .in{position:relative;padding-right:96px}
+.logo{position:absolute;top:50%;right:0;transform:translateY(-50%);height:84px;width:auto;filter:drop-shadow(0 2px 4px rgba(0,0,0,.35))}
+@media(max-width:480px){.top .in{padding-right:72px}.logo{height:62px}}
 h1{font-size:28px;margin:0 0 4px;letter-spacing:-.01em}
 .sub{margin:0;opacity:.92}
 h2{font-size:19px;margin:28px 0 12px;padding:8px 12px;background:var(--red);color:#fff;border-radius:8px}
@@ -211,7 +214,7 @@ footer{margin-top:28px;color:var(--mute);font-size:13px}
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
-<header class="top"><div class="in"><h1>Feyenoord O21 en de Jong-teams</h1>
+<header class="top"><div class="in"><img class="logo" src="logo.png" alt="Missie Tweede Divisie.nl"><h1>Feyenoord O21 en de Jong-teams</h1>
 <p class="sub">Laatst bijgewerkt: {{UPDATED}}</p>{{FEEST}}</div></header>
 <main>
 <nav class="tabs" aria-label="Onderdelen van het dashboard">
