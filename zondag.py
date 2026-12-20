@@ -27,7 +27,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-from plaatje import ROOT, W, H, INK, MUTE, LINE, RED, REDD, TINT, TEAMS, WEEKDAYS, MONTHS, font, kort
+from plaatje import ROOT, W, H, INK, MUTE, LINE, RED, REDD, TINT, TEAMS, WEEKDAYS, MONTHS, font, kort, logo_kop, domein
 from scrape import jong_status
 from uitslagen import recente_uitslag
 
@@ -122,10 +122,11 @@ def maak(data, today):
     # kop
     d.rectangle((0, 0, W, 150), fill=RED)
     d.rectangle((0, 150, W, 158), fill=REDD)
+    rechts = logo_kop(img)
     titel = "Hoe staat het er in de Tweede Divisie voor?"
-    d.text((56, 56), titel, font=passend(d, titel, W - 112, 58, bold=True), fill="#FFFFFF", anchor="lm")
+    d.text((56, 56), titel, font=passend(d, titel, rechts - 56, 58, bold=True), fill="#FFFFFF", anchor="lm")
     korte_zin = zin(td, status)
-    d.text((56, 114), korte_zin, font=passend(d, korte_zin, W - 112, 32), fill="#FFE5E7", anchor="lm")
+    d.text((56, 114), korte_zin, font=passend(d, korte_zin, rechts - 56, 32), fill="#FFE5E7", anchor="lm")
 
     # kaart
     d.rounded_rectangle((40, 190, W - 40, 850), radius=22, fill="#FFFFFF", outline=LINE, width=3)
@@ -184,6 +185,7 @@ def maak(data, today):
     voet = (f"Stand Tweede Divisie na {ronde} wedstrijden, bron vi.nl, {today.day} {MONTHS[today.month - 1]} {today.year}. "
             f"Plek 9 is de laatste plek van het linkerrijtje.")
     d.text((x0, 790), voet, font=passend(d, voet, breedte, 24), fill=MUTE, anchor="lm")
+    domein(d, 826, rechts=x0 + breedte)
     return img, status, calls, ronde
 
 
