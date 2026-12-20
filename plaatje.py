@@ -43,6 +43,29 @@ def font(size, bold=False):
     return ImageFont.load_default()
 
 
+LOGO = ROOT / "docs" / "logo.png"
+DOMEIN = "missietweededivisie.nl"
+
+
+def logo_kop(img, hoogte=138):
+    """Plakt het logo rechts in de rode kop (150 hoog). Geeft de x terug waar tekst rechts van de kop moet
+    eindigen; zonder logo-bestand is dat de gewone rand (W - 56)."""
+    try:
+        lg = Image.open(LOGO).convert("RGBA")
+    except Exception:
+        return W - 56
+    breed = round(lg.width * hoogte / lg.height)
+    lg = lg.resize((breed, hoogte), Image.LANCZOS)
+    x = W - 40 - breed
+    img.paste(lg, (x, (150 - hoogte) // 2), lg)
+    return x - 30
+
+
+def domein(d, y, rechts=W - 56, grootte=26):
+    """Zet het webadres rechts onderaan."""
+    d.text((rechts, y), DOMEIN, font=font(grootte, True), fill=RED, anchor="rm")
+
+
 def kort(naam):
     naam = SHORT_NAMES.get(naam, naam)
     return naam.removesuffix(" O21")
@@ -91,7 +114,7 @@ def maak(data, today):
         periode = "binnenkort"
     d.text((56, 52), "Het programma", font=font(60, True), fill="#FFFFFF", anchor="lm")
     d.text((56, 112), "Feyenoord O21 en de Jong-teams", font=font(32), fill="#FFE5E7", anchor="lm")
-    d.text((W - 56, 82), periode, font=font(54, True), fill="#FFFFFF", anchor="rm")
+    d.text((logo_kop(img), 82), periode, font=font(54, True), fill="#FFFFFF", anchor="rm")
 
     # rijen
     y0, hh, gap = 190, 198, 18
@@ -122,6 +145,7 @@ def maak(data, today):
 
     d.text((56, H - 22), "Het label achter een club is de huidige plaats in de competitie. Programma's kunnen verschuiven.",
            font=font(22), fill=MUTE, anchor="lm")
+    domein(d, H - 22)
     return img, rijen
 
 
