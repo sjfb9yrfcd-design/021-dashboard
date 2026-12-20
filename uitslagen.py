@@ -20,7 +20,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw
 
-from plaatje import (ROOT, W, H, INK, MUTE, LINE, RED, REDD, TEAMS, WEEKDAYS, MONTHS, font, kort)
+from plaatje import (ROOT, W, H, INK, MUTE, LINE, RED, REDD, TEAMS, WEEKDAYS, MONTHS, font, kort, logo_kop, domein)
 
 GROEN, ROOD, GEEL = "#1E8A4C", "#D4111C", "#F2B705"
 KLEUR = {"gunstig": GROEN, "ongunstig": ROOD, "gelijk": GEEL}
@@ -78,7 +78,7 @@ def maak(data, today):
     d.rectangle((0, 150, W, 158), fill=REDD)
     d.text((56, 52), "De uitslagen", font=font(60, True), fill="#FFFFFF", anchor="lm")
     d.text((56, 112), "Feyenoord O21 en de Jong-teams", font=font(32), fill="#FFE5E7", anchor="lm")
-    d.text((W - 56, 82), f"{WEEKDAYS[dag.weekday()]} {dag.day} {MONTHS[dag.month - 1]}", font=font(54, True),
+    d.text((logo_kop(img), 82), f"{WEEKDAYS[dag.weekday()]} {dag.day} {MONTHS[dag.month - 1]}", font=font(54, True),
            fill="#FFFFFF", anchor="rm")
 
     y0, hh, gap = 180, 150, 14
@@ -135,6 +135,7 @@ def maak(data, today):
 
     d.text((56, H - 20), "Groen = gunstig voor Feyenoord (winst van O21, verlies van een Jong-team). "
            "Rood = ongunstig. Geel = gelijkspel.", font=font(22), fill=MUTE, anchor="lm")
+    domein(d, H - 20, grootte=24)
     return img, rijen, dag
 
 
