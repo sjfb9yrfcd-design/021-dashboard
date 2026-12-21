@@ -43,5 +43,244 @@ tr.me td:first-child{box-shadow:inset 3px 0 var(--acc)}
 tr.jong td:first-child{box-shadow:inset 3px 0 var(--jongink)}
 td.pt{font-weight:700}
 .grid{display:grid;gap:14px;grid-template-columns:1fr}
-@media(min-width:760px){.grid.two{grid-template-columns:1fr 1fr}}
-.m{display:grid;grid-template-columns:6
+@media(min-width:760px){
+  .grid.two{grid-template-columns:1fr 1fr}
+  .o21-layout{
+    grid-template-columns:1fr 1fr;
+    grid-template-areas:
+      "voorjaar matches"
+      "najaar   matches";
+    align-items:start;
+  }
+  .o21-voorjaar{grid-area:voorjaar}
+  .o21-matches{grid-area:matches}
+  .o21-najaar{grid-area:najaar}
+}
+.m{display:grid;grid-template-columns:62px 1fr auto;gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.m:first-of-type{border-top:0}
+.d{font-size:13px;color:var(--mute);line-height:1.25}
+.t{font-weight:500}
+.t b{font-weight:700}
+.s{font-weight:700;min-width:62px;text-align:center;padding:3px 8px;border-radius:6px;border:1px solid var(--line)}
+.s.w{color:var(--win);border-color:var(--win)}.s.n{background:var(--hi)}.s.l{color:var(--loss);border-color:var(--loss)}.s.g{color:var(--draw);border-color:var(--draw)}
+.s.n{color:var(--mute);font-weight:500;font-size:13px}
+.lab{font-size:13px;color:var(--mute);margin:12px 0 6px;font-weight:600}
+.lab:first-of-type{margin-top:0}
+.warn{background:var(--hi);border:2px solid var(--red);border-radius:8px;padding:10px 12px;margin:16px 0 0;font-size:14px}
+.info{margin-top:16px}
+.info p{margin:0 0 10px}
+.info p:last-child{margin:0}
+.info b{color:var(--acc)}
+footer{margin-top:28px;color:var(--mute);font-size:13px}
+@media(max-width:480px){main{padding-left:10px;padding-right:10px}.card{padding:10px}th,td{padding:6px 4px;font-size:13px}th:first-child,td:first-child{width:26px}}
+.feest{display:inline-block;margin-top:12px;padding:8px 14px;border-radius:999px;background:linear-gradient(135deg,#ffe27a,#f5c518 55%,#d9a400);color:#3a2a00;font-weight:800;font-size:16px;box-shadow:0 2px 10px rgba(0,0,0,.25);animation:puls 2.4s ease-in-out infinite}
+@keyframes puls{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.badge{display:inline-block;margin-top:10px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,226,122,.8);color:#ffe27a;font-weight:600;font-size:13px}
+.up{color:var(--win);font-weight:700}.down{color:var(--loss);font-weight:700}
+.uitleg{margin:12px 0 0;font-size:13px;color:var(--mute)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:16px 0 4px}
+.tab{flex:0 0 auto;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.tab[aria-current="page"]{background:var(--red);border-color:var(--red);color:#fff}
+.tab:focus-visible{outline:3px solid var(--redd);outline-offset:2px}
+.js .panel{display:none}.js .panel.on{display:block}
+.sums{display:grid;gap:14px;grid-template-columns:1fr;margin-top:16px}
+@media(min-width:760px){.sums{grid-template-columns:repeat(3,1fr)}}
+.sum h3{margin:0 0 6px}
+.sum .big{font-size:30px;font-weight:800;color:var(--acc);line-height:1.1}
+.sum .big small{font-size:13px;font-weight:600;color:var(--mute);margin-left:6px}
+.sum .kv{margin:6px 0 0;font-size:14px}
+.sum .gap{margin:8px 0 0;padding:8px 10px;border-radius:8px;background:var(--hi);font-weight:600;font-size:14px}
+.sum .nx{margin:10px 0 0;font-size:13px;color:var(--mute)}
+.sum .more{display:inline-block;margin-top:8px;font-size:13px;font-weight:600;color:var(--acc);text-decoration:none}
+.pill{display:inline-block;margin-left:6px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:linear-gradient(135deg,#ffe27a,#f5c518);color:#3a2a00;vertical-align:middle}
+@media(max-width:480px){.tabs{gap:6px}.tab{padding:7px 12px;font-size:13px}}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+.confetti i{position:absolute;top:-24px;display:block;border-radius:2px;opacity:0;animation:val linear 3 forwards}
+@keyframes val{0%{opacity:1;transform:translateY(0) rotate(0)}85%{opacity:1}100%{opacity:0;transform:translateY(110vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){.confetti{display:none}.feest{animation:none}}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#121518;
+    --card:#181c21;
+    --ink:#eceef0;
+    --mute:#98a0a8;
+    --line:#293038;
+    --red:#96272e;
+    --redd:#6b1b20;
+    --acc:#d66a70;
+    --hi:rgba(150,39,46,.14);
+    --jong:rgba(194,164,92,.10);
+    --jongink:#cbb06a;
+    --win:#38a169;
+    --draw:#c9a24b;
+    --loss:#d45b63;
+    color-scheme:dark;
+  }
+
+  /* 90s uitshirt: mat leigrijs met gedempt bordeaux-bies */
+  .top{
+    background:linear-gradient(180deg,#1f242a 0%,#14181c 100%);
+    color:#eceef0;
+    border-bottom:1px solid #39424d;
+    box-shadow:inset 0 -2px 0 var(--red);
+  }
+  .top h1{font-weight:700;letter-spacing:-.01em}
+
+  .feestrij .badge{
+    background:rgba(194,164,92,.12);
+    color:#cbb06a;
+    border-color:rgba(194,164,92,.4);
+  }
+
+  /* Sectiekoppen: ingetogen als een geborduurd embleem */
+  h2{
+    background:#181c21;
+    color:#eceef0;
+    border:1px solid var(--line);
+    border-left:3px solid var(--red);
+    box-shadow:none;
+  }
+  h2.j{
+    background:#181c21;
+    border-left:3px solid #b89b52;
+    box-shadow:none;
+  }
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    box-shadow:none;
+  }
+
+  th{
+    background:#1e2329;
+    color:#d8dde2;
+    border-bottom:1px solid #39424d;
+    text-transform:uppercase;
+    font-size:12px;
+    letter-spacing:.04em;
+  }
+  h2.j~.grid th{
+    background:#1e2329;
+    border-bottom:1px solid #7d6a38;
+  }
+  tbody tr:nth-child(even) td{background:rgba(255,255,255,.012)}
+  tbody tr:hover td{background:rgba(255,255,255,.035)}
+  tr.me td{
+    background:rgba(150,39,46,.16);
+    color:#f7f8f9;
+  }
+  tr.jong td{
+    background:rgba(194,164,92,.11);
+    color:#f7f8f9;
+  }
+
+  .tab{
+    background:#181c21;
+    border:1px solid var(--line);
+    color:#b8c0c8;
+  }
+  .tab:hover{
+    border-color:#5a6573;
+    color:#ffffff;
+  }
+  .tab[aria-current="page"]{
+    background:#2a171a;
+    border-color:var(--red);
+    color:#f5d5d8;
+    box-shadow:none;
+  }
+
+  .sum .gap{
+    background:#1e2329;
+    border:1px solid #313943;
+    color:#eceef0;
+  }
+  .sum .more{
+    color:#d98b90;
+    text-decoration:none;
+  }
+  .sum .more:hover{text-decoration:underline}
+
+  .warn{
+    background:rgba(150,39,46,.12);
+    border:1px solid rgba(214,106,112,.35);
+    border-left:3px solid var(--red);
+    color:#eceef0;
+  }
+  .s.n{
+    background:#1e2329;
+    border-color:#313943;
+  }
+}
+</style>
+<script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+<header class="top"><div class="in"><img class="logo" src="logo.png" alt="Missie Tweede Divisie.nl"><h1>Feyenoord O21 en de Jong-teams</h1>
+<p class="sub">Laatst bijgewerkt: {{UPDATED}}</p></div></header>
+<div class="feestrij">{{FEEST}}</div>
+<main>
+<nav class="tabs" aria-label="Onderdelen van het dashboard">
+<a class="tab" id="tabbtn-overzicht" href="#overzicht" aria-current="page">Overzicht</a>
+<a class="tab" id="tabbtn-o21" href="#o21">O21</a>
+<a class="tab" id="tabbtn-tweede-divisie" href="#tweede-divisie">Tweede Divisie</a>
+<a class="tab" id="tabbtn-historie" href="#historie">Historie</a>
+</nav>
+{{WARNINGS}}
+<section class="panel on" id="tab-overzicht">
+{{OVERZICHT}}
+{{PROMOTIE}}
+</section>
+
+<section class="panel" id="tab-o21">
+<h2>Feyenoord O21: hoe staan we er zelf voor?</h2>
+<div class="grid two o21-layout">
+ <div class="card scroll o21-voorjaar">{{O21_TABLE}}</div>
+ <div class="card o21-matches">{{O21_MATCHES}}</div>
+ <div class="card scroll o21-najaar">{{O21_NAJAAR}}</div>
+</div>
+</section>
+
+<section class="panel" id="tab-tweede-divisie">
+<h2 class="j">Tweede Divisie: Jong Sparta en Jong Almere City</h2>
+<div class="grid two">
+ <div class="card scroll">{{TD_TABLE}}</div>
+ <div style="display:grid;gap:14px;align-content:start">{{TD_CARDS}}</div>
+</div>
+</section>
+
+<section class="panel" id="tab-historie">
+{{HISTORIE}}
+</section>
+
+<footer>GS gespeeld, DV doelpunten voor, DT doelpunten tegen, DS doelsaldo, Pt punten. Bronnen: feyenoord.com (O21) en vi.nl (Tweede Divisie). Bij de Jong-teams is een winst rood en een verlies groen, want een verlies is gunstig voor Feyenoord. Programma's kunnen verschuiven.</footer>
+</main>
+<script>
+(function(){
+var namen=["overzicht","o21","tweede-divisie","historie"];
+function toon(h){
+ if(namen.indexOf(h)<0)h="overzicht";
+ namen.forEach(function(n){
+  var p=document.getElementById("tab-"+n),b=document.getElementById("tabbtn-"+n);
+  if(p)p.classList.toggle("on",n===h);
+  if(b){if(n===h)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");}
+ });
+}
+function vanHash(){try{return (location.hash||"").replace("#","");}catch(e){return "";}}
+var links=document.querySelectorAll(".tab");
+for(var i=0;i<links.length;i++){
+ links[i].addEventListener("click",function(e){
+  if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;
+  e.preventDefault();
+  var n=this.getAttribute("href").slice(1);
+  toon(n);
+  try{history.replaceState(null,"","#"+n);}catch(x){}
+ });
+}
+window.addEventListener("hashchange",function(){toon(vanHash());});
+toon(vanHash());
+})();
+</script>
+</body>
+</html>
