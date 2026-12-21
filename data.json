@@ -4,76 +4,77 @@
    {
     "pos": 1,
     "team": "Feyenoord O21",
-    "gs": 14,
-    "dv": 42,
-    "dt": 15,
-    "ds": 27,
-    "pt": 39
+    "gs": 0,
+    "dv": 0,
+    "dt": 0,
+    "ds": 0,
+    "pt": 0
    },
    {
     "pos": 2,
     "team": "PEC Zwolle O21",
-    "gs": 14,
-    "dv": 22,
-    "dt": 17,
-    "ds": 5,
-    "pt": 25
+    "gs": 0,
+    "dv": 0,
+    "dt": 0,
+    "ds": 0,
+    "pt": 0
    },
    {
     "pos": 3,
     "team": "SC Cambuur O21",
-    "gs": 14,
-    "dv": 35,
-    "dt": 22,
-    "ds": 13,
-    "pt": 23
+    "gs": 0,
+    "dv": 0,
+    "dt": 0,
+    "ds": 0,
+    "pt": 0
    },
    {
     "pos": 4,
     "team": "Willem II O21",
-    "gs": 14,
-    "dv": 24,
-    "dt": 28,
-    "ds": -4,
-    "pt": 17
+    "gs": 0,
+    "dv": 0,
+    "dt": 0,
+    "ds": 0,
+    "pt": 0
    },
    {
     "pos": 5,
     "team": "De Graafschap O21",
-    "gs": 14,
-    "dv": 16,
-    "dt": 20,
-    "ds": -4,
-    "pt": 17
+    "gs": 0,
+    "dv": 0,
+    "dt": 0,
+    "ds": 0,
+    "pt": 0
    },
    {
     "pos": 6,
-    "team": "FC Twente / Heracles Academie O21",
-    "gs": 14,
-    "dv": 20,
-    "dt": 25,
-    "ds": -5,
-    "pt": 17
+    "team": "FC Twente / Heracles O21",
+    "gs": 0,
+    "dv": 0,
+    "dt": 0,
+    "ds": 0,
+    "pt": 0
    },
    {
     "pos": 7,
-    "team": "FC Groningen O21",
-    "gs": 14,
-    "dv": 23,
-    "dt": 34,
-    "ds": -11,
-    "pt": 15
+    "team": "Vitesse O21",
+    "gs": 0,
+    "dv": 0,
+    "dt": 0,
+    "ds": 0,
+    "pt": 0
    },
    {
     "pos": 8,
-    "team": "Go Ahead Eagles O21",
-    "gs": 14,
-    "dv": 14,
-    "dt": 35,
-    "ds": -21,
-    "pt": 8
+    "team": "Excelsior O21",
+    "gs": 0,
+    "dv": 0,
+    "dt": 0,
+    "ds": 0,
+    "pt": 0
    }
   ],
+  "stand_bron": "nog niet gestart",
   "matches": {
    "Feyenoord O21": {
     "last": {
@@ -430,5 +431,79 @@
  "najaarskampioen": {
   "sinds": "2026-11-21",
   "handmatig": true
- }
+ },
+ "o21_najaar": [
+  {
+   "pos": 1,
+   "team": "Feyenoord O21",
+   "gs": 14,
+   "dv": 42,
+   "dt": 15,
+   "ds": 27,
+   "pt": 39
+  },
+  {
+   "pos": 2,
+   "team": "PEC Zwolle O21",
+   "gs": 14,
+   "dv": 22,
+   "dt": 17,
+   "ds": 5,
+   "pt": 25
+  },
+  {
+   "pos": 3,
+   "team": "SC Cambuur O21",
+   "gs": 14,
+   "dv": 35,
+   "dt": 22,
+   "ds": 13,
+   "pt": 23
+  },
+  {
+   "pos": 4,
+   "team": "Willem II O21",
+   "gs": 14,
+   "dv": 24,
+   "dt": 28,
+   "ds": -4,
+   "pt": 17
+  },
+  {
+   "pos": 5,
+   "team": "De Graafschap O21",
+   "gs": 14,
+   "dv": 16,
+   "dt": 20,
+   "ds": -4,
+   "pt": 17
+  },
+  {
+   "pos": 6,
+   "team": "FC Twente / Heracles Academie O21",
+   "gs": 14,
+   "dv": 20,
+   "dt": 25,
+   "ds": -5,
+   "pt": 17
+  },
+  {
+   "pos": 7,
+   "team": "FC Groningen O21",
+   "gs": 14,
+   "dv": 23,
+   "dt": 34,
+   "ds": -11,
+   "pt": 15
+  },
+  {
+   "pos": 8,
+   "team": "Go Ahead Eagles O21",
+   "gs": 14,
+   "dv": 14,
+   "dt": 35,
+   "ds": -21,
+   "pt": 8
+  }
+ ]
 }
