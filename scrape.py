@@ -42,7 +42,10 @@ TT_STAND_MAX_DAGEN = 10
 
 SECTIONS = {
     "o21": {
-        "stand_url": "https://www.feyenoord.com/nl/academy/teams/feyenoord-o21",
+        # Voorjaarscompetitie: er is nog geen bron voor de stand, dus alle clubs staan op 0 punten uit 0 wedstrijden.
+        # Zodra er een pagina is om te scrapen: zet hier een "stand_url" bij (de lijst hieronder wordt dan niet meer gebruikt).
+        "voorjaar_clubs": ["Feyenoord O21", "PEC Zwolle O21", "SC Cambuur O21", "Willem II O21", "De Graafschap O21",
+                           "FC Twente / Heracles O21", "Vitesse O21", "Excelsior O21"],
         "programma": "o21.json",  # wedstrijden en uitslagen vul je zelf in (zie o21.json); de stand komt van de site
         "focus": {
             "Feyenoord O21": ["https://www.feyenoord.com/nl/academy/teams/feyenoord-o21"],
@@ -520,6 +523,22 @@ def punten(n):
     return f"{n} punt" if n == 1 else f"{n} punten"
 
 
+def o21_najaar(data):
+    """De bevroren stand van de afgesloten najaarscompetitie (data["o21_najaar"]). Valt terug op data["o21"]["table"]
+    voor een data.json van vóór de voorjaarscompetitie."""
+    return data.get("o21_najaar") or data["o21"]["table"]
+
+
+def o21_tabellen_html(data):
+    """(voorjaarstabel, najaarstabel) als HTML voor de O21-pagina."""
+    hl = SECTIONS["o21"]["highlight"]
+    voor = data["o21"]["table"]
+    nog_niet = " \u00b7 nog niet gestart" if all(r["gs"] == 0 for r in voor) else ""
+    return (f'<div class="lab">Voorjaarscompetitie{nog_niet}</div>' + table_html(voor, hl, "me", " O21"),
+            '<div class="lab" style="margin-top:18px">Najaarscompetitie (afgesloten)</div>'
+            + table_html(o21_najaar(data), hl, "me", " O21"))
+
+
 def is_najaarskampioen(table, total_games=None):
     """True als Feyenoord O21 wiskundig niet meer te achterhalen is in de najaarscompetitie.
 
@@ -543,7 +562,7 @@ def markeer_kampioen(data, today, handmatig=False):
         return
     if handmatig:
         data["najaarskampioen"] = {"sinds": today, "handmatig": True}
-    elif is_najaarskampioen(data["o21"]["table"]):
+    elif is_najaarskampioen(o21_najaar(data)):
         data["najaarskampioen"] = {"sinds": today}
 
 
@@ -551,7 +570,7 @@ def kampioen_dagen(data, today=None):
     """None = niet kampioen; anders het aantal dagen sinds de titel (0 = vandaag)."""
     sinds = data.get("najaarskampioen", {}).get("sinds")
     if not sinds:  # nog niet vastgelegd, maar wel zeker volgens de huidige tabel
-        return 0 if is_najaarskampioen(data["o21"]["table"]) else None
+        return 0 if is_najaarskampioen(o21_najaar(data)) else None
     today = today or dt.date.today()
     return max((today - dt.date.fromisoformat(sinds)).days, 0)
 
@@ -718,7 +737,7 @@ def volgende_regel(info, focus):
 
 def overzicht_html(data):
     """Korte samenvatting voor het tabblad Overzicht: Feyenoord O21 en de twee Jong-teams."""
-    o21, td = data["o21"]["table"], data["td"]["table"]
+    o21, td = o21_najaar(data), data["td"]["table"]
     kaarten = []
 
     fey = next((r for r in o21 if r["team"] == "Feyenoord O21"), None)
@@ -814,7 +833,7 @@ def feest_html(data, today=None):
 
 def promotie_html(data):
     """Uitlegblok over promotie, met de actuele rangschikking van Feyenoord O21 en de Jong-teams."""
-    o21 = data["o21"]["table"]
+    o21 = o21_najaar(data)
     td = data["td"]["table"]
     feyenoord = next((r for r in o21 if r["team"] == "Feyenoord O21"), None)
     pos_fey = f'op de <b>{feyenoord["pos"]}e</b> plek' if feyenoord else "<b>onbekend</b>"
@@ -872,6 +891,11 @@ def site_url():
 def build_html(data, warnings):
     t = TEMPLATE.read_text(encoding="utf-8")
     o, d = data["o21"], data["td"]
+    voorjaar, najaar = o21_tabellen_html(data)
+    if "{{O21_NAJAAR}}" in t:  # staat in template.html een eigen plek voor de najaarstabel? Dan komt hij daar
+        t = t.replace("{{O21_NAJAAR}}", najaar)
+    else:  # anders direct onder de voorjaarstabel
+        voorjaar += najaar
     cards = "".join(
         f'<div class="card"><h3>{esc(f)}</h3>{match_block(d["matches"].get(f, {}), f, invert=True)}</div>'
         for f in SECTIONS["td"]["focus"])
@@ -883,7 +907,7 @@ def build_html(data, warnings):
             .replace("{{FEEST}}", feest_html(data))
             .replace("{{OVERZICHT}}", overzicht_html(data))
             .replace("{{PROMOTIE}}", promotie_html(data))
-            .replace("{{O21_TABLE}}", table_html(o["table"], SECTIONS["o21"]["highlight"], "me", " O21"))
+            .replace("{{O21_TABLE}}", voorjaar)
             .replace("{{O21_MATCHES}}", match_block(o["matches"]["Feyenoord O21"], "Feyenoord O21"))
             .replace("{{TD_TABLE}}", table_html(d["table"], SECTIONS["td"]["highlight"], "jong"))
             .replace("{{TD_CARDS}}", cards)
@@ -958,20 +982,28 @@ def programma_wedstrijden(pad, focus, namen, today, waarschuw=True):
     return out
 
 
+def nulstand(clubs):
+    """Stand waarin alle clubs op 0 punten uit 0 wedstrijden staan (in de opgegeven volgorde)."""
+    return [{"pos": i, "team": t, "gs": 0, "dv": 0, "dt": 0, "ds": 0, "pt": 0} for i, t in enumerate(clubs, 1)]
+
+
 def haal_stand(cfg, today):
-    """Stand ophalen: eerst teletekst (als ingesteld), anders of bij problemen de stand_url. Geeft (rijen, bron)."""
+    """Stand ophalen: eerst teletekst (als ingesteld), dan de stand_url. Zonder stand_url: een nulstand van voorjaar_clubs.
+    Geeft (rijen, bron)."""
     if cfg.get("stand_teletekst"):
         try:
             return haal_teletekst_stand(cfg["stand_teletekst"], today)
         except Exception as e:
-            print(f"WAARSCHUWING teletekst-stand niet bruikbaar ({e}); terugval op {cfg['stand_url']}")
-    return parse_standings(fetch(cfg["stand_url"])), "vi.nl"
+            print(f"WAARSCHUWING teletekst-stand niet bruikbaar ({e}); terugval op {cfg.get('stand_url')}")
+    if not cfg.get("stand_url"):
+        return nulstand(cfg["voorjaar_clubs"]), "nog niet gestart"
+    return parse_standings(fetch(cfg["stand_url"])), "site"
 
 
-def scrape_section(key, today):
+def scrape_section(key, today, extra_namen=()):
     cfg = SECTIONS[key]
     table, bron = haal_stand(cfg, today)
-    names = [r["team"] for r in table]
+    names = list(dict.fromkeys([r["team"] for r in table] + list(extra_namen)))
     if cfg.get("programma"):  # wedstrijden uit eigen bestand in plaats van van de site
         pad = ROOT / cfg["programma"]
         lijsten = {focus: programma_wedstrijden(pad, focus, names, today, waarschuw=not cfg.get("teletekst"))
@@ -1012,9 +1044,12 @@ def main():
     today = dt.date.today().isoformat()
     old = json.loads(DATA.read_text()) if DATA.exists() else {}
     data, warnings, fresh = dict(old), [], set()
+    if "o21_najaar" not in data and old.get("o21"):  # eenmalig: de laatste najaarsstand vastleggen, nooit meer overschrijven
+        data["o21_najaar"] = old["o21"]["table"]
     for key in SECTIONS:
         try:
-            data[key] = scrape_section(key, today)
+            extra = [r["team"] for r in data.get("o21_najaar", [])] if key == "o21" else []
+            data[key] = scrape_section(key, today, extra)
             fresh.add(key)
             print(f"{key}: OK ({len(data[key]['table'])} teams, stand via {data[key]['stand_bron']})")
         except Exception as e:
