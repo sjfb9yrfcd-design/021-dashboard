@@ -72,6 +72,12 @@ td.pt{font-weight:700}
 .info p:last-child{margin:0}
 .info b{color:var(--acc)}
 footer{margin-top:28px;color:var(--mute);font-size:13px}
+.volg{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:28px;font-size:14px;font-weight:600}
+.volg span{margin-right:4px}
+.volg a{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none}
+.volg a:hover,.volg a:focus-visible{border-color:var(--red);color:var(--acc)}
+.volg svg{width:16px;height:16px;fill:currentColor}
+.volg+footer{margin-top:14px}
 @media(max-width:480px){main{padding-left:10px;padding-right:10px}.card{padding:10px}th,td{padding:6px 4px;font-size:13px}th:first-child,td:first-child{width:26px}}
 .feest{display:inline-block;margin-top:12px;padding:8px 14px;border-radius:999px;background:linear-gradient(135deg,#ffe27a,#f5c518 55%,#d9a400);color:#3a2a00;font-weight:800;font-size:16px;box-shadow:0 2px 10px rgba(0,0,0,.25);animation:puls 2.4s ease-in-out infinite}
 @keyframes puls{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
@@ -191,6 +197,16 @@ footer{margin-top:28px;color:var(--mute);font-size:13px}
     box-shadow:none;
   }
 
+  .volg a{
+    background:#181c21;
+    border:1px solid var(--line);
+    color:#b8c0c8;
+  }
+  .volg a:hover,.volg a:focus-visible{
+    border-color:#5a6573;
+    color:#ffffff;
+  }
+
   .sum .gap{
     background:#1e2329;
     border:1px solid #313943;
@@ -254,7 +270,12 @@ footer{margin-top:28px;color:var(--mute);font-size:13px}
 {{HISTORIE}}
 </section>
 
-<footer>GS gespeeld, DV doelpunten voor, DT doelpunten tegen, DS doelsaldo, Pt punten. Bronnen: feyenoord.com (O21) en vi.nl (Tweede Divisie). Bij de Jong-teams is een winst rood en een verlies groen, want een verlies is gunstig voor Feyenoord. Programma's kunnen verschuiven.</footer>
+<div class="volg">
+ <span>Volg ons</span>
+ <a href="https://x.com/promotiefro21" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>X</a>
+ <a href="https://bsky.app/profile/promotiefeyo21.bsky.social" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.05 9.271 7.733 4.308 4.267-4.308 1.172-6.498-2.74-7.078a8.741 8.741 0 0 1-.415-.056c.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.246-.828.624-5.79.624-6.479 0-.688-.139-1.86-.902-2.203-.659-.299-1.664-.621-4.3 1.24-2.752 1.942-5.711 5.881-6.798 7.995Z"/></svg>Bluesky</a>
+</div>
+<footer>GS gespeeld, DV doelpunten voor, DT doelpunten tegen, DS doelsaldo, Pt punten. Bronnen: NOS Teletekst en vi.nl (Tweede Divisie), feyenoord.com en eigen invoer (O21). Bij de Jong-teams is een winst rood en een verlies groen, want een verlies is gunstig voor Feyenoord. Programma's kunnen verschuiven.</footer>
 </main>
 <script>
 (function(){
