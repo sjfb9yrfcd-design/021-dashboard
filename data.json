@@ -84,7 +84,22 @@
      "away": "Feyenoord O21",
      "score": "2-3"
     },
-    "next": []
+    "next": [
+     {
+      "date": "2027-01-16",
+      "time": "12:15",
+      "home": "Feyenoord O21",
+      "away": "PEC Zwolle O21",
+      "score": null
+     },
+     {
+      "date": "2027-01-23",
+      "time": "15:00",
+      "home": "Excelsior O21",
+      "away": "Feyenoord O21",
+      "score": null
+     }
+    ]
    }
   }
  },
@@ -413,7 +428,7 @@
    "ref_pos": 8,
    "ref_pt": 27,
    "ronde": 17,
-   "datum": "2026-12-24",
+   "datum": "2026-12-25",
    "teams": {
     "Jong Almere City": {
      "pos": 10,
