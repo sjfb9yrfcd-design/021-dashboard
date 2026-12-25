@@ -36,6 +36,8 @@ SEASON_START_YEAR = 2026  # seizoen 2026-2027 (voor datums zonder jaartal)
 O21_TOTAL_GAMES = None
 # Zoveel dagen na het behalen van de najaarstitel blijven banner en confetti staan; daarna alleen een subtiele badge.
 FEEST_DAGEN = 14
+# Vanaf deze datum toont de O21-kaart op het Overzicht de voorjaarscompetitie.
+VOORJAAR_START = "2027-01-16"
 # Tweede Divisie: aantal clubs, en hoe oud (in dagen) de teletekst-stand mag zijn voordat we terugvallen op vi.nl.
 TD_TEAMS = 18
 TT_STAND_MAX_DAGEN = 10
@@ -739,12 +741,20 @@ def overzicht_html(data):
     """Korte samenvatting voor het tabblad Overzicht: Feyenoord O21 en de twee Jong-teams."""
     o21, td = o21_najaar(data), data["td"]["table"]
     kaarten = []
+    voorjaar = dt.date.today().isoformat() >= VOORJAAR_START
+    if voorjaar:
+        o21 = data["o21"]["table"]
+    competitie = "voorjaarscompetitie" if voorjaar else "najaarscompetitie"
 
     fey = next((r for r in o21 if r["team"] == "Feyenoord O21"), None)
     if fey:
         pill = ' <span class="pill">\U0001F3C6 Najaarskampioen</span>' if kampioen_dagen(data) is not None else ""
         anderen = sorted((r for r in o21 if r is not fey), key=lambda r: r["pos"])
-        if fey["pos"] == 1 and anderen:
+        # zolang er geen voorjaarsstand is (iedereen 0 gespeeld) tonen we geen plaats of punten
+        gestart = any(r["gs"] for r in o21)
+        if not gestart:
+            gap = ""
+        elif fey["pos"] == 1 and anderen:
             tweede = anderen[0]
             gap = f'{punten(fey["pt"] - tweede["pt"])} voor op nr. 2 ({esc(SHORT_NAMES.get(tweede["team"], tweede["team"]).removesuffix(" O21"))})'
         elif anderen:
@@ -754,8 +764,9 @@ def overzicht_html(data):
             gap = ""
         kaarten.append(
             f'<div class="card sum"><h3>Feyenoord O21{pill}</h3>'
-            f'<div class="big">{fey["pos"]}e<small>najaarscompetitie</small></div>'
-            f'<p class="kv">{punten(fey["pt"])} uit {fey["gs"]} wedstrijden</p>'
+            f'<div class="big">{str(fey["pos"]) + "e" if gestart else "\u2013"}<small>{competitie}</small></div>'
+            + (f'<p class="kv">{punten(fey["pt"])} uit {fey["gs"]} wedstrijden</p>' if gestart
+               else '<p class="kv">Stand nog niet beschikbaar</p>')
             + (f'<p class="gap">{gap}</p>' if gap else "")
             + volgende_regel(data["o21"]["matches"].get("Feyenoord O21"), "Feyenoord O21")
             + '<a class="more" href="#o21">Volledige stand \u2192</a></div>')
