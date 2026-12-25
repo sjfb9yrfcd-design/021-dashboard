@@ -25,7 +25,7 @@ WEEKDAYS = ["ma", "di", "wo", "do", "vr", "za", "zo"]
 MONTHS = ["jan", "feb", "mrt", "apr", "mei", "jun", "jul", "aug", "sep", "okt", "nov", "dec"]
 
 # (sectie, club, label) in de volgorde waarin ze op het plaatje staan
-TEAMS = [("o21", "Feyenoord O21", "O21 najaarscompetitie"),
+TEAMS = [("o21", "Feyenoord O21", "O21 voorjaarscompetitie"),
          ("td", "Jong Sparta", "Tweede Divisie"),
          ("td", "Jong Almere City", "Tweede Divisie")]
 
@@ -80,7 +80,7 @@ def volgende(info, today):
 
 def plek(table, naam):
     r = next((r for r in table if r["team"] == naam), None)
-    return f'{r["pos"]}e' if r else ""
+    return f'{r["pos"]}e' if r and r["gs"] else ""
 
 
 def badge(d, x, y, tekst, f, vol):
