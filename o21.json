@@ -1,5 +1,5 @@
 {
-  "_uitleg": "Programma van Feyenoord O21 (najaarscompetitie). Na een wedstrijd vul je alleen de score in: eerst de doelpunten van de thuisploeg, dan die van de uitploeg, bijvoorbeeld '3-2', tussen aanhalingstekens (zonder ruststand). Staat er null, dan is de wedstrijd nog niet gespeeld. De tijd mag leeg blijven. Let op de komma's en aanhalingstekens.",
+  "_uitleg": "Programma van Feyenoord O21 (najaarscompetitie 2026 en voorjaarscompetitie 2027). Na een wedstrijd vul je alleen de score in: eerst de doelpunten van de thuisploeg, dan die van de uitploeg, bijvoorbeeld '3-2', tussen aanhalingstekens (zonder ruststand). Staat er null, dan is de wedstrijd nog niet gespeeld. De tijd mag leeg blijven. Let op de komma's en aanhalingstekens.",
   "wedstrijden": [
     {"ronde": 1, "datum": "2026-08-29", "tijd": "", "thuis": "FC Twente / Heracles Academie O21", "uit": "Feyenoord O21", "score": "0-3"},
     {"ronde": 2, "datum": "2026-09-05", "tijd": "", "thuis": "Feyenoord O21", "uit": "Go Ahead Eagles O21", "score": "4-1"},
@@ -14,6 +14,20 @@
     {"ronde": 11, "datum": "2026-12-01", "tijd": "14:00", "thuis": "De Graafschap O21", "uit": "Feyenoord O21", "score": "4-0"},
     {"ronde": 13, "datum": "2026-12-05", "tijd": "12:15", "thuis": "Feyenoord O21", "uit": "FC Twente / Heracles Academie O21", "score": "3-0"},
     {"ronde": 14, "datum": "2026-12-12", "tijd": "15:15", "thuis": "Go Ahead Eagles O21", "uit": "Feyenoord O21", "score": "0-3"},
-    {"ronde": 5, "datum": "2026-12-15", "tijd": "14:00", "thuis": "SC Cambuur O21", "uit": "Feyenoord O21", "score": "2-3"}
+    {"ronde": 5, "datum": "2026-12-15", "tijd": "14:00", "thuis": "SC Cambuur O21", "uit": "Feyenoord O21", "score": "2-3"},
+    {"ronde": 1, "datum": "2027-01-16", "tijd": "12:15", "thuis": "Feyenoord O21", "uit": "PEC Zwolle O21", "score": null},
+    {"ronde": 2, "datum": "2027-01-23", "tijd": "15:00", "thuis": "Excelsior O21", "uit": "Feyenoord O21", "score": null},
+    {"ronde": 3, "datum": "2027-01-30", "tijd": "12:15", "thuis": "Feyenoord O21", "uit": "Willem II O21", "score": null},
+    {"ronde": 4, "datum": "2027-02-27", "tijd": "14:45", "thuis": "Vitesse O21", "uit": "Feyenoord O21", "score": null},
+    {"ronde": 5, "datum": "2027-03-06", "tijd": "18:00", "thuis": "SC Cambuur O21", "uit": "Feyenoord O21", "score": null},
+    {"ronde": 6, "datum": "2027-03-13", "tijd": "12:15", "thuis": "Feyenoord O21", "uit": "De Graafschap O21", "score": null},
+    {"ronde": 7, "datum": "2027-03-20", "tijd": "12:30", "thuis": "FC Twente / Heracles O21", "uit": "Feyenoord O21", "score": null},
+    {"ronde": 8, "datum": "2027-04-03", "tijd": "14:45", "thuis": "PEC Zwolle O21", "uit": "Feyenoord O21", "score": null},
+    {"ronde": 9, "datum": "2027-04-10", "tijd": "12:15", "thuis": "Feyenoord O21", "uit": "Excelsior O21", "score": null},
+    {"ronde": 10, "datum": "2027-04-17", "tijd": "15:00", "thuis": "Willem II O21", "uit": "Feyenoord O21", "score": null},
+    {"ronde": 11, "datum": "2027-04-24", "tijd": "12:15", "thuis": "Feyenoord O21", "uit": "Vitesse O21", "score": null},
+    {"ronde": 12, "datum": "2027-05-08", "tijd": "12:15", "thuis": "Feyenoord O21", "uit": "SC Cambuur O21", "score": null},
+    {"ronde": 13, "datum": "2027-05-15", "tijd": "15:00", "thuis": "De Graafschap O21", "uit": "Feyenoord O21", "score": null},
+    {"ronde": 14, "datum": "2027-05-22", "tijd": "12:15", "thuis": "Feyenoord O21", "uit": "FC Twente / Heracles O21", "score": null}
   ]
 }
