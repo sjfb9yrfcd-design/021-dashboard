@@ -682,7 +682,9 @@ def verloop_jong_svg(hist):
         + f'/></svg>{esc(nm)}</span>' for nm in namen)
     return (f'<div style="font-size:13px;margin-bottom:6px">{legenda}</div>'
             f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Punten achter de nummer 8 of 9 per speelronde, per Jong-team" '
-            f'style="width:100%;max-width:560px;height:auto">' + "".join(delen) + "</svg>")
+            f'style="width:100%;max-width:560px;height:auto">' + "".join(delen) + "</svg>"
+            + cijfers_tabel(["Ronde"] + namen, [[e["ronde"]] + [e["teams"][m]["gap"] if m in e["teams"] else "-" for m in namen]
+                                                for e in rondes]))
 
 
 def verloop_svg(hist):
@@ -706,7 +708,8 @@ def verloop_svg(hist):
             f'<polyline points="{poly}" fill="none" stroke="var(--red)" stroke-width="2"/>{dots}'
             f'<text x="{P}" y="{H - 2}" font-size="10" fill="var(--mute)">ronde {hist[0]["ronde"]}</text>'
             f'<text x="{W - P}" y="{H - 2}" text-anchor="end" font-size="10" fill="var(--mute)">'
-            f'ronde {hist[-1]["ronde"]}</text></svg>')
+            f'ronde {hist[-1]["ronde"]}</text></svg>'
+            + cijfers_tabel(["Ronde", "Punten tot het linkerrijtje"], [[e["ronde"], e["gap"]] for e in hist]))
 
 
 def jong_afstand_tekst(td, row):
@@ -785,7 +788,7 @@ def overzicht_html(data):
             f'<p class="gap">{jong_afstand_tekst(td, row)}</p>'
             + volgende_regel(data["td"]["matches"].get(naam), naam)
             + '<a class="more" href="#tweede-divisie">Volledige stand \u2192</a></div>')
-    return '<div class="sums">' + "".join(kaarten) + "</div>"
+    return '<h2 class="vh">Stand van zaken</h2><div class="sums">' + "".join(kaarten) + "</div>"
 
 
 def historie_html(data):
@@ -899,6 +902,40 @@ def site_url():
     return ""
 
 
+# ---------------------------------------------------------------- toegankelijkheid
+AFKORTINGEN = {"#": "Positie", "GS": "Gespeeld", "DV": "Doelpunten voor", "DT": "Doelpunten tegen",
+               "DS": "Doelsaldo", "Pt": "Punten", "Pos": "Positie", "Afst.": "Punten tot het linkerrijtje",
+               "\u0394": "Verandering t.o.v. vorige ronde"}
+
+
+def cijfers_tabel(koppen, rijen):
+    """De waarden van een grafiek als uitklapbare tabel, voor wie de grafiek niet kan zien of lezen."""
+    kop = "".join(f"<th>{esc(k)}</th>" for k in koppen)
+    body = "".join("<tr>" + "".join(f"<td>{esc(str(c))}</td>" for c in r) + "</tr>" for r in rijen)
+    return (f'<details class="cijfers"><summary>Cijfers van de grafiek als tabel</summary><div class="scroll">'
+            f"<table><thead><tr>{kop}</tr></thead><tbody>{body}</tbody></table></div></details>")
+
+
+def toegankelijk(html):
+    """Geeft elke tabel een onderschrift, kolomkoppen met uitgeschreven namen en een zichtbare legenda."""
+    def kop(m):
+        tekst = m.group(1)
+        if tekst in AFKORTINGEN:
+            tekst = f'<span aria-hidden="true">{tekst}</span><span class="vh">{AFKORTINGEN[tekst]}</span>'
+        return f'<th scope="col">{tekst}</th>'
+
+    def tabel(m):
+        eerder = re.findall(r'<(?:h2|h3|summary|div class="lab")[^>]*>(.*?)</(?:h2|h3|summary|div)>', html[:m.start()], re.S)
+        naam = re.sub(r"<[^>]+>", "", eerder[-1]).strip() if eerder else "Stand"
+        blok = m.group(0)
+        uitleg = [f"{k} = {v.lower()}" for k, v in AFKORTINGEN.items() if k != "#" and re.search(rf"<th[^>]*>{re.escape(k)}</th>", blok)]
+        blok = re.sub(r"<th(?: [^>]*)?>([^<]*)</th>", kop, blok)
+        blok = blok.replace("<table>", f'<table><caption class="vh">{naam}</caption>', 1)
+        return blok + (f'<p class="uitleg">{" · ".join(uitleg)}</p>' if uitleg else "")
+
+    return re.sub(r"<table>.*?</table>", tabel, html, flags=re.S)
+
+
 def build_html(data, warnings):
     t = TEMPLATE.read_text(encoding="utf-8")
     o, d = data["o21"], data["td"]
@@ -912,7 +949,7 @@ def build_html(data, warnings):
         for f in SECTIONS["td"]["focus"])
     warn = "".join(f'<div class="warn">{esc(w)}</div>' for w in warnings)
     now = dt.datetime.now(dt.timezone.utc).astimezone().strftime("%d-%m-%Y %H:%M")
-    return (t.replace("{{SITE}}", esc(site_url()))
+    return toegankelijk(t.replace("{{SITE}}", esc(site_url()))
             .replace("{{UPDATED}}", esc(now))
             .replace("{{WARNINGS}}", warn)
             .replace("{{FEEST}}", feest_html(data))
